@@ -1,0 +1,44 @@
+API Index
+=========
+
+* ZBateson
+    * ZBateson\MailMimeParser
+        * [MailMimeParser](ZBateson-MailMimeParser-MailMimeParser.md)
+        * [Message](ZBateson-MailMimeParser-Message.md)
+        * [MessageParser](ZBateson-MailMimeParser-MessageParser.md)
+        * ZBateson\MailMimeParser\Header
+            * [AddressHeader](ZBateson-MailMimeParser-Header-AddressHeader.md)
+            * [GenericHeader](ZBateson-MailMimeParser-Header-GenericHeader.md)
+            * [AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader.md)
+            * [HeaderFactory](ZBateson-MailMimeParser-Header-HeaderFactory.md)
+            * [DateHeader](ZBateson-MailMimeParser-Header-DateHeader.md)
+            * [ParameterHeader](ZBateson-MailMimeParser-Header-ParameterHeader.md)
+            * ZBateson\MailMimeParser\Header\Part
+                * [MimeLiteralPart](ZBateson-MailMimeParser-Header-Part-MimeLiteralPart.md)
+                * [Token](ZBateson-MailMimeParser-Header-Part-Token.md)
+                * [HeaderPartFactory](ZBateson-MailMimeParser-Header-Part-HeaderPartFactory.md)
+                * [HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+                * [ParameterPart](ZBateson-MailMimeParser-Header-Part-ParameterPart.md)
+                * [AddressGroupPart](ZBateson-MailMimeParser-Header-Part-AddressGroupPart.md)
+                * [LiteralPart](ZBateson-MailMimeParser-Header-Part-LiteralPart.md)
+                * [CommentPart](ZBateson-MailMimeParser-Header-Part-CommentPart.md)
+                * [AddressPart](ZBateson-MailMimeParser-Header-Part-AddressPart.md)
+                * [DatePart](ZBateson-MailMimeParser-Header-Part-DatePart.md)
+            * ZBateson\MailMimeParser\Header\Consumer
+                * [ParameterConsumer](ZBateson-MailMimeParser-Header-Consumer-ParameterConsumer.md)
+                * [GenericConsumer](ZBateson-MailMimeParser-Header-Consumer-GenericConsumer.md)
+                * [ConsumerService](ZBateson-MailMimeParser-Header-Consumer-ConsumerService.md)
+                * [AddressConsumer](ZBateson-MailMimeParser-Header-Consumer-AddressConsumer.md)
+                * [QuotedStringConsumer](ZBateson-MailMimeParser-Header-Consumer-QuotedStringConsumer.md)
+                * [DateConsumer](ZBateson-MailMimeParser-Header-Consumer-DateConsumer.md)
+                * [AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+                * [AddressBaseConsumer](ZBateson-MailMimeParser-Header-Consumer-AddressBaseConsumer.md)
+                * [CommentConsumer](ZBateson-MailMimeParser-Header-Consumer-CommentConsumer.md)
+                * [AddressGroupConsumer](ZBateson-MailMimeParser-Header-Consumer-AddressGroupConsumer.md)
+        * [SimpleDi](ZBateson-MailMimeParser-SimpleDi.md)
+        * [MimePart](ZBateson-MailMimeParser-MimePart.md)
+        * [MimePartFactory](ZBateson-MailMimeParser-MimePartFactory.md)
+        * [PartStream](ZBateson-MailMimeParser-PartStream.md)
+        * [PartStreamRegistry](ZBateson-MailMimeParser-PartStreamRegistry.md)
+        * [CharsetStreamFilter](ZBateson-MailMimeParser-CharsetStreamFilter.md)
+
