@@ -22,7 +22,7 @@ X-Mime-Header: Some value (comment "and part of original ) comment" -
 
 * Class name: CommentConsumer
 * Namespace: ZBateson\MailMimeParser\Header\Consumer
-* Parent class: [ZBateson\MailMimeParser\Header\Consumer\GenericConsumer](ZBateson-MailMimeParser-Header-Consumer-GenericConsumer.md)
+* Parent class: [ZBateson\MailMimeParser\Header\Consumer\GenericConsumer](ZBateson-MailMimeParser-Header-Consumer-GenericConsumer)
 
 
 
@@ -72,7 +72,7 @@ should be taken to escape special characters.
 
 * Visibility: **protected**
 * This method is **abstract**.
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 
@@ -88,7 +88,7 @@ the current consumer.
 
 * Visibility: **protected**
 * This method is **abstract**.
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
@@ -107,7 +107,7 @@ current consumer.
 
 * Visibility: **protected**
 * This method is **abstract**.
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
@@ -127,7 +127,7 @@ function must return null.
 
 * Visibility: **protected**
 * This method is **abstract**.
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
@@ -149,7 +149,7 @@ advance on the end token of the current consumer, allowing the end token
 to be passed up to a higher-level consumer.
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
@@ -168,7 +168,7 @@ returning it to the consumer client.
 The default implementation simply returns the passed array.
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
@@ -188,7 +188,7 @@ start token.
 
 * Visibility: **protected**
 * This method is **abstract**.
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 
@@ -205,7 +205,7 @@ processParts, and if needed by an implementing class that overrides
 processParts, must be specifically called.
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\GenericConsumer](ZBateson-MailMimeParser-Header-Consumer-GenericConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\GenericConsumer](ZBateson-MailMimeParser-Header-Consumer-GenericConsumer)
 
 
 #### Arguments
@@ -222,12 +222,12 @@ Initializes the instance.
 
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
-* $consumerService **[ZBateson\MailMimeParser\Header\Consumer\ConsumerService](ZBateson-MailMimeParser-Header-Consumer-ConsumerService.md)**
-* $partFactory **[ZBateson\MailMimeParser\Header\Part\HeaderPartFactory](ZBateson-MailMimeParser-Header-Part-HeaderPartFactory.md)**
+* $consumerService **[ZBateson\MailMimeParser\Header\Consumer\ConsumerService](ZBateson-MailMimeParser-Header-Consumer-ConsumerService)**
+* $partFactory **[ZBateson\MailMimeParser\Header\Part\HeaderPartFactory](ZBateson-MailMimeParser-Header-Part-HeaderPartFactory)**
 
 
 
@@ -241,12 +241,12 @@ Returns the singleton instance for the class.
 
 * Visibility: **public**
 * This method is **static**.
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
-* $consumerService **[ZBateson\MailMimeParser\Header\Consumer\ConsumerService](ZBateson-MailMimeParser-Header-Consumer-ConsumerService.md)**
-* $partFactory **[ZBateson\MailMimeParser\Header\Part\HeaderPartFactory](ZBateson-MailMimeParser-Header-Part-HeaderPartFactory.md)**
+* $consumerService **[ZBateson\MailMimeParser\Header\Consumer\ConsumerService](ZBateson-MailMimeParser-Header-Consumer-ConsumerService)**
+* $partFactory **[ZBateson\MailMimeParser\Header\Part\HeaderPartFactory](ZBateson-MailMimeParser-Header-Part-HeaderPartFactory)**
 
 
 
@@ -259,7 +259,7 @@ Invokes parsing of a header's value into header parts.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
@@ -277,7 +277,7 @@ Loops into the sub-consumers (and their sub-consumers, etc...) finding
 all unique consumers, and returns them in an array.
 
 * Visibility: **private**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 
@@ -292,7 +292,7 @@ Calls splitTokens to split the value into token part strings, then calls
 parseParts to parse the returned array.
 
 * Visibility: **private**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
@@ -310,7 +310,7 @@ sub-consumers by calling 'getTokenSeparators'.
 .
 
 * Visibility: **private**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 
@@ -326,7 +326,7 @@ returned array with the regex OR '|' character as its glue.
 
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 
@@ -341,7 +341,7 @@ The method calls preg_split using getTokenSplitPattern.  The split
 array will not contain any empty parts and will contain the markers.
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
@@ -360,7 +360,7 @@ If the current token is a start token from a sub-consumer, the sub-
 consumer's parseTokensIntoParts method is called.
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments
@@ -387,7 +387,7 @@ the array is passed to AbstractConsumer::processParts for any final
 processing.
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
 #### Arguments

@@ -14,7 +14,7 @@ relationships.
 
 * Class name: Message
 * Namespace: ZBateson\MailMimeParser
-* Parent class: [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* Parent class: [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 
@@ -37,7 +37,7 @@ Properties
 
 ### $textPart
 
-    protected resource $textPart
+    protected \ZBateson\MailMimeParser\MimePart $textPart
 
 
 
@@ -48,7 +48,7 @@ Properties
 
 ### $htmlPart
 
-    protected resource $htmlPart
+    protected \ZBateson\MailMimeParser\MimePart $htmlPart
 
 
 
@@ -125,11 +125,11 @@ Sets up class dependencies.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 #### Arguments
-* $headerFactory **[ZBateson\MailMimeParser\Header\HeaderFactory](ZBateson-MailMimeParser-Header-HeaderFactory.md)**
+* $headerFactory **[ZBateson\MailMimeParser\Header\HeaderFactory](ZBateson-MailMimeParser-Header-HeaderFactory)**
 
 
 
@@ -161,7 +161,7 @@ parts array otherwise.
 
 
 #### Arguments
-* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)**
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
 
 
 
@@ -269,7 +269,7 @@ Closes the attached resource handle.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 
@@ -283,7 +283,7 @@ Returns true if there's a content stream associated with the part.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 
@@ -298,7 +298,7 @@ is closed when the MimePart object is destroyed.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 #### Arguments
@@ -316,7 +316,7 @@ The resource is automatically closed by MimePart's destructor and should
 not be closed otherwise.
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 
@@ -331,7 +331,7 @@ Creates a new \ZBateson\MailMimeParser\Header\AbstractHeader object and
 registers it as a header.
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 #### Arguments
@@ -349,7 +349,7 @@ Returns the AbstractHeader object for the header with the given $name
 Note that mime headers aren't case sensitive.
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 #### Arguments
@@ -366,7 +366,7 @@ Returns the string value for the header with the given $name.
 Note that mime headers aren't case sensitive.
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 #### Arguments
@@ -383,7 +383,7 @@ Returns the full array of headers for this part.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 
@@ -401,7 +401,7 @@ Content-Type and Content-Disposition are examples of headers with
 parameters. "Charset" is a common parameter of Content-Type.
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 #### Arguments
@@ -420,11 +420,11 @@ Sets the parent part.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 #### Arguments
-* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)**
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
 
 
 
@@ -437,7 +437,7 @@ Returns this part's parent.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)
+* This method is defined by [ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)
 
 
 

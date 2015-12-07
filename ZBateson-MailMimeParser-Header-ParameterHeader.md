@@ -15,7 +15,7 @@ AbstractHeader::parseHeaderValue shou
 
 * Class name: ParameterHeader
 * Namespace: ZBateson\MailMimeParser\Header
-* Parent class: [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader.md)
+* Parent class: [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader)
 
 
 
@@ -83,11 +83,11 @@ Returns the header's Consumer
 
 * Visibility: **protected**
 * This method is **abstract**.
-* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader)
 
 
 #### Arguments
-* $consumerService **[ZBateson\MailMimeParser\Header\Consumer\ConsumerService](ZBateson-MailMimeParser-Header-Consumer-ConsumerService.md)**
+* $consumerService **[ZBateson\MailMimeParser\Header\Consumer\ConsumerService](ZBateson-MailMimeParser-Header-Consumer-ConsumerService)**
 
 
 
@@ -100,11 +100,11 @@ Calls the consumer and assigns the parsed parts to member variables.
 The default implementation assigns the returned value to $this->part.
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader)
 
 
 #### Arguments
-* $consumer **[ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer.md)**
+* $consumer **[ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)**
 
 
 
@@ -152,11 +152,11 @@ parseHeaderValue to extract a parsed value.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader)
 
 
 #### Arguments
-* $consumerService **[ZBateson\MailMimeParser\Header\Consumer\ConsumerService](ZBateson-MailMimeParser-Header-Consumer-ConsumerService.md)**
+* $consumerService **[ZBateson\MailMimeParser\Header\Consumer\ConsumerService](ZBateson-MailMimeParser-Header-Consumer-ConsumerService)**
 * $name **string**
 * $value **string**
 
@@ -171,7 +171,7 @@ Returns an array of HeaderPart objects associated with this header.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader)
 
 
 
@@ -185,7 +185,7 @@ Returns the parsed value of the header -- calls getValue on $this->part
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader)
 
 
 
@@ -199,7 +199,7 @@ Returns the raw value of the header prior to any processing.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader)
 
 
 
@@ -213,7 +213,7 @@ Returns the name of the header.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader)
 
 
 
@@ -230,7 +230,7 @@ just in the form of:
 No additional processing is performed (for instance to wrap long lines.)
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader)
 
 
 

@@ -44,7 +44,7 @@ Sets up the HeaderPartFactory member variable.
 
 
 #### Arguments
-* $partFactory **[ZBateson\MailMimeParser\Header\Part\HeaderPartFactory](ZBateson-MailMimeParser-Header-Part-HeaderPartFactory.md)**
+* $partFactory **[ZBateson\MailMimeParser\Header\Part\HeaderPartFactory](ZBateson-MailMimeParser-Header-Part-HeaderPartFactory)**
 
 
 

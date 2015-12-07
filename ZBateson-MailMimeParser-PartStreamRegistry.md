@@ -110,8 +110,8 @@ message stream, and attaches it to the passed MimePart.
 
 
 #### Arguments
-* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)**
-* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message.md)**
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)**
 * $start **integer**
 * $end **integer**
 

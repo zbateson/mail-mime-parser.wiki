@@ -11,7 +11,7 @@ AddressGroupConsumer's AddressGroupPart.
 
 * Class name: AddressGroupPart
 * Namespace: ZBateson\MailMimeParser\Header\Part
-* Parent class: [ZBateson\MailMimeParser\Header\Part\MimeLiteralPart](ZBateson-MailMimeParser-Header-Part-MimeLiteralPart.md)
+* Parent class: [ZBateson\MailMimeParser\Header\Part\MimeLiteralPart](ZBateson-MailMimeParser-Header-Part-MimeLiteralPart)
 
 
 
@@ -89,7 +89,7 @@ Creates a LiteralPart out of the passed string token
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\LiteralPart](ZBateson-MailMimeParser-Header-Part-LiteralPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\LiteralPart](ZBateson-MailMimeParser-Header-Part-LiteralPart)
 
 
 #### Arguments
@@ -150,7 +150,7 @@ either replacing a mime part with its value by calling iconv_mime_decode
 or converts the encoding on the text part by calling convertEncoding.
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\MimeLiteralPart](ZBateson-MailMimeParser-Header-Part-MimeLiteralPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\MimeLiteralPart](ZBateson-MailMimeParser-Header-Part-MimeLiteralPart)
 
 
 #### Arguments
@@ -169,7 +169,7 @@ Tokens if the Token's value is a single space, and for CommentParts.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 
@@ -185,7 +185,7 @@ Tokens if the Token's value is a single space, and for CommentParts.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 
@@ -199,7 +199,7 @@ Returns the part's value.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 
@@ -213,7 +213,7 @@ Returns the value of the part (which is a string).
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 
@@ -227,7 +227,7 @@ Ensures the encoding of the passed string is set to UTF-8.
 
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 #### Arguments

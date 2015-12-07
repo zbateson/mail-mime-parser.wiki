@@ -44,7 +44,7 @@ Creates a MimePartFactory instance with its dependencies.
 
 
 #### Arguments
-* $headerFactory **[ZBateson\MailMimeParser\Header\HeaderFactory](ZBateson-MailMimeParser-Header-HeaderFactory.md)**
+* $headerFactory **[ZBateson\MailMimeParser\Header\HeaderFactory](ZBateson-MailMimeParser-Header-HeaderFactory)**
 
 
 

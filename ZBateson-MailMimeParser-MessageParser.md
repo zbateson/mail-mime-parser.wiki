@@ -67,9 +67,9 @@ Sets up the parser with its dependencies.
 
 
 #### Arguments
-* $m **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message.md)**
-* $pf **[ZBateson\MailMimeParser\MimePartFactory](ZBateson-MailMimeParser-MimePartFactory.md)**
-* $psr **[ZBateson\MailMimeParser\PartStreamRegistry](ZBateson-MailMimeParser-PartStreamRegistry.md)**
+* $m **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)**
+* $pf **[ZBateson\MailMimeParser\MimePartFactory](ZBateson-MailMimeParser-MimePartFactory)**
+* $psr **[ZBateson\MailMimeParser\PartStreamRegistry](ZBateson-MailMimeParser-PartStreamRegistry)**
 
 
 
@@ -104,7 +104,7 @@ Reads header lines up to an empty line, adding them to the passed $part.
 
 #### Arguments
 * $handle **resource** - &lt;p&gt;the resource handle to read from&lt;/p&gt;
-* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)** - &lt;p&gt;the current part to add
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)** - &lt;p&gt;the current part to add
        headers to&lt;/p&gt;
 
 
@@ -126,9 +126,9 @@ If the end boundary is found, the method returns true.
 
 #### Arguments
 * $handle **resource** - &lt;p&gt;the input stream resource&lt;/p&gt;
-* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message.md)** - &lt;p&gt;the current Message
+* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)** - &lt;p&gt;the current Message
        object&lt;/p&gt;
-* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)** - &lt;p&gt;the current MimePart
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)** - &lt;p&gt;the current MimePart
        object to load the content into.&lt;/p&gt;
 * $boundary **string** - &lt;p&gt;the MIME boundary&lt;/p&gt;
 * $skipPart **boolean** - &lt;p&gt;pass true if the intention is to read up to the
@@ -138,7 +138,7 @@ beginning MIME boundary&#039;s headers&lt;/p&gt;
 
 ### read
 
-    mixed ZBateson\MailMimeParser\MessageParser::read(\ZBateson\MailMimeParser\type $handle, \ZBateson\MailMimeParser\Message $message)
+    mixed ZBateson\MailMimeParser\MessageParser::read(resource $handle, \ZBateson\MailMimeParser\Message $message)
 
 Reads the message from the input stream $handle into $message.
 
@@ -149,7 +149,7 @@ message parts, adding them to the $message.
 
 
 #### Arguments
-* $handle **ZBateson\MailMimeParser\type**
-* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message.md)**
+* $handle **resource**
+* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)**
 
 

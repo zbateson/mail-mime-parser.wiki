@@ -9,7 +9,7 @@ changed in any way.
 
 * Class name: LiteralPart
 * Namespace: ZBateson\MailMimeParser\Header\Part
-* Parent class: [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* Parent class: [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 
@@ -59,7 +59,7 @@ Returns the part's value.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 
@@ -73,7 +73,7 @@ Returns the value of the part (which is a string).
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 
@@ -89,7 +89,7 @@ Tokens if the Token's value is a single space, and for CommentParts.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 
@@ -105,7 +105,7 @@ Tokens if the Token's value is a single space, and for CommentParts.
 
 
 * Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 
@@ -119,7 +119,7 @@ Ensures the encoding of the passed string is set to UTF-8.
 
 
 * Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart.md)
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
 
 
 #### Arguments

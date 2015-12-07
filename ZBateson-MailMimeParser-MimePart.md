@@ -81,7 +81,7 @@ Sets up class dependencies.
 
 
 #### Arguments
-* $headerFactory **[ZBateson\MailMimeParser\Header\HeaderFactory](ZBateson-MailMimeParser-Header-HeaderFactory.md)**
+* $headerFactory **[ZBateson\MailMimeParser\Header\HeaderFactory](ZBateson-MailMimeParser-Header-HeaderFactory)**
 
 
 
@@ -239,7 +239,7 @@ Sets the parent part.
 
 
 #### Arguments
-* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart.md)**
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
 
 
 
