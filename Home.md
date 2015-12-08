@@ -12,4 +12,4 @@ composer require zbateson/mail-mime-parser
 ```
 
 ### Usage
-* (Usage Guide)[Usage-Guide]
+* [Usage Guide](Usage-Guide)
