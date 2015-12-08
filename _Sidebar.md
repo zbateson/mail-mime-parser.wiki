@@ -1,7 +1,6 @@
 ### Introduction
 * [Home](https://github.com/zbateson/MailMimeParser/wiki)
-* Getting Started
-* Advanced Usage
+* [Usage Guide](Usage-Guide)
 
 ***
 
