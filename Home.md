@@ -11,5 +11,6 @@ To include it for use in your project, install via composer:
 composer require zbateson/mail-mime-parser
 ```
 
-### Usage
+### Documentation
 * [Usage Guide](Usage-Guide)
+* [API Reference](ApiIndex)
