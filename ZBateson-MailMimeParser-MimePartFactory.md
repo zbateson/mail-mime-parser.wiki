@@ -60,3 +60,33 @@ Constructs a new MimePart object and returns it
 
 
 
+
+### newNonMimePart
+
+    \ZBateson\MailMimeParser\NonMimePart ZBateson\MailMimeParser\MimePartFactory::newNonMimePart()
+
+Constructs a new NonMimePart object and returns it
+
+
+
+* Visibility: **public**
+
+
+
+
+### newUUEncodedPart
+
+    mixed ZBateson\MailMimeParser\MimePartFactory::newUUEncodedPart(integer $mode, string $filename)
+
+Constructs a new UUEncodedPart object and returns it
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* $mode **integer**
+* $filename **string**
+
+

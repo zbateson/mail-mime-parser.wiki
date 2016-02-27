@@ -136,6 +136,61 @@ beginning MIME boundary&#039;s headers&lt;/p&gt;
 
 
 
+### readMimeMessagePart
+
+    \ZBateson\MailMimeParser\type ZBateson\MailMimeParser\MessageParser::readMimeMessagePart(resource $handle, \ZBateson\MailMimeParser\Message $message, \ZBateson\MailMimeParser\MimePart $part)
+
+Finds the boundaries for the current MimePart, reads its content and
+creates and returns the next part, setting its parent part accordingly.
+
+
+
+* Visibility: **protected**
+
+
+#### Arguments
+* $handle **resource** - &lt;p&gt;The handle to read from&lt;/p&gt;
+* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)** - &lt;p&gt;The current Message&lt;/p&gt;
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+
+
+
+### findNextUUEncodedPartPosition
+
+    mixed ZBateson\MailMimeParser\MessageParser::findNextUUEncodedPartPosition(resource $handle)
+
+Extracts the filename and end position of a UUEncoded part.
+
+The filename is set to the passed $nextFilename parameter.  The end
+position is returned.
+
+* Visibility: **private**
+
+
+#### Arguments
+* $handle **resource** - &lt;p&gt;the current file handle&lt;/p&gt;
+
+
+
+### readUUEncodedOrPlainTextPart
+
+    string ZBateson\MailMimeParser\MessageParser::readUUEncodedOrPlainTextPart(resource $handle, \ZBateson\MailMimeParser\Message $message)
+
+Reads one part of a UUEncoded message and adds it to the passed Message
+as a MimePart.
+
+The method reads up to the first 'begin' part of the message, or to the
+end of the message if no 'begin' exists.
+
+* Visibility: **protected**
+
+
+#### Arguments
+* $handle **resource**
+* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)**
+
+
+
 ### read
 
     mixed ZBateson\MailMimeParser\MessageParser::read(resource $handle, \ZBateson\MailMimeParser\Message $message)
@@ -143,7 +198,8 @@ beginning MIME boundary&#039;s headers&lt;/p&gt;
 Reads the message from the input stream $handle into $message.
 
 The method will loop to read headers and find and parse multipart-mime
-message parts, adding them to the $message.
+message parts and uuencoded attachments (as mime-parts), adding them to
+the passed Message object.
 
 * Visibility: **protected**
 
