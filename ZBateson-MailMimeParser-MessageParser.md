@@ -138,7 +138,7 @@ beginning MIME boundary&#039;s headers&lt;/p&gt;
 
 ### readMimeMessagePart
 
-    \ZBateson\MailMimeParser\type ZBateson\MailMimeParser\MessageParser::readMimeMessagePart(resource $handle, \ZBateson\MailMimeParser\Message $message, \ZBateson\MailMimeParser\MimePart $part)
+    \ZBateson\MailMimeParser\MimePart ZBateson\MailMimeParser\MessageParser::readMimeMessagePart(resource $handle, \ZBateson\MailMimeParser\Message $message, \ZBateson\MailMimeParser\MimePart $part)
 
 Finds the boundaries for the current MimePart, reads its content and
 creates and returns the next part, setting its parent part accordingly.
