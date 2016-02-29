@@ -147,6 +147,40 @@ service object.
 
 
 
+### isMessageTextPart
+
+    boolean ZBateson\MailMimeParser\Message::isMessageTextPart(\ZBateson\MailMimeParser\MimePart $part)
+
+Returns true if the $part should be assigned as this message's main
+text part content.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+
+
+
+### isMessageHtmlPart
+
+    boolean ZBateson\MailMimeParser\Message::isMessageHtmlPart(\ZBateson\MailMimeParser\MimePart $part)
+
+Returns true if the $part should be assigned as this message's main
+html part content.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+
+
+
 ### addPart
 
     mixed ZBateson\MailMimeParser\Message::addPart(\ZBateson\MailMimeParser\MimePart $part)
@@ -260,6 +294,20 @@ Returns a resource handle where the HTML content can be read.
 
 
 
+### isMime
+
+    boolean ZBateson\MailMimeParser\Message::isMime()
+
+Returns true if either a Content-Type or Mime-Version header are defined
+in this Message.
+
+
+
+* Visibility: **public**
+
+
+
+
 ### __destruct
 
     mixed ZBateson\MailMimeParser\MimePart::__destruct()
@@ -359,7 +407,7 @@ Note that mime headers aren't case sensitive.
 
 ### getHeaderValue
 
-    string ZBateson\MailMimeParser\MimePart::getHeaderValue(string $name)
+    string ZBateson\MailMimeParser\MimePart::getHeaderValue(string $name, string $defaultValue)
 
 Returns the string value for the header with the given $name.
 
@@ -371,6 +419,7 @@ Note that mime headers aren't case sensitive.
 
 #### Arguments
 * $name **string**
+* $defaultValue **string**
 
 
 

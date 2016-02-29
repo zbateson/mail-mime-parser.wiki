@@ -74,6 +74,24 @@ replacing &quot;..&quot; at the beginning of a line with a single &quot;.&quot;.
 
 
 
+### filterSmtpLines
+
+    boolean ZBateson\MailMimeParser\MailMimeParser::filterSmtpLines(string $line)
+
+Replaces lines starting with '.
+
+.' with a single dot.  Returns false if a
+line containing a single '.' character is found signifying the last line
+of the input stream.
+
+* Visibility: **private**
+
+
+#### Arguments
+* $line **string**
+
+
+
 ### copyToTmpFile
 
     mixed ZBateson\MailMimeParser\MailMimeParser::copyToTmpFile(resource $tmpHandle, resource $inHandle, boolean $isSmtp)

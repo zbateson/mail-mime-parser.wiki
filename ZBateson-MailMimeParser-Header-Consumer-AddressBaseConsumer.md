@@ -150,10 +150,10 @@ Constructs and returns a \ZBateson\MailMimeParser\Header\Part\HeaderPart
 for the passed string token.  If the token should be ignored, the
 function must return null.
 
-
+The default created part uses the instance's partFactory->newInstance
+method.
 
 * Visibility: **protected**
-* This method is **abstract**.
 * This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
@@ -300,9 +300,29 @@ array will not contain any empty parts and will contain the markers.
 
 
 
+### getConsumerTokenParts
+
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart>|array ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getConsumerTokenParts(\Iterator $tokens)
+
+Iterates through this consumer's sub-consumers checking if the current
+token triggers a sub-consumer's start token and passes control onto that
+sub-consumer's parseTokenIntoParts.  If no sub-consumer is responsible
+for the current token, calls getPartForToken and returns it in an array.
+
+
+
+* Visibility: **private**
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
+
+
+#### Arguments
+* $tokens **Iterator**
+
+
+
 ### getTokenParts
 
-    array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getTokenParts(\Iterator $tokens)
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart>|array ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getTokenParts(\Iterator $tokens)
 
 Returns an array of \ZBateson\MailMimeParser\Header\Part\HeaderPart for
 the current token on the iterator.
@@ -348,7 +368,7 @@ processing.
 
 ### processParts
 
-    array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::processParts(array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts)
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::processParts(array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts)
 
 Performs any final processing on the array of parsed parts before
 returning it to the consumer client.
@@ -360,6 +380,6 @@ The default implementation simply returns the passed array.
 
 
 #### Arguments
-* $parts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
+* $parts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
 
 

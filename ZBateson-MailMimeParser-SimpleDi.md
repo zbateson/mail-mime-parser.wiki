@@ -62,6 +62,17 @@ Properties
 * Visibility: **protected**
 
 
+### $mimeLiteralPartFactory
+
+    protected \ZBateson\MailMimeParser\Header\Part\MimeLiteralPartFactory $mimeLiteralPartFactory
+
+
+
+
+
+* Visibility: **protected**
+
+
 ### $consumerService
 
     protected \ZBateson\MailMimeParser\Header\Consumer\ConsumerService $consumerService
@@ -201,9 +212,22 @@ Returns the part factory service
 
 
 
+### getMimeLiteralPartFactory
+
+    \ZBateson\MailMimeParser\Header\Part\MimeLiteralPartFactory ZBateson\MailMimeParser\SimpleDi::getMimeLiteralPartFactory()
+
+Returns the MimeLiteralPartFactory service
+
+
+
+* Visibility: **public**
+
+
+
+
 ### getConsumerService
 
-    \ZBateson\MailMimeParser\ZBateson\MailMimeParser\Header\Consumer\ConsumerService ZBateson\MailMimeParser\SimpleDi::getConsumerService()
+    \ZBateson\MailMimeParser\Header\Consumer\ConsumerService ZBateson\MailMimeParser\SimpleDi::getConsumerService()
 
 Returns the header consumer service
 

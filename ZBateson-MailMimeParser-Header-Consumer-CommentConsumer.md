@@ -123,10 +123,10 @@ Constructs and returns a \ZBateson\MailMimeParser\Header\Part\HeaderPart
 for the passed string token.  If the token should be ignored, the
 function must return null.
 
-
+The default created part uses the instance's partFactory->newInstance
+method.
 
 * Visibility: **protected**
-* This method is **abstract**.
 * This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
@@ -160,7 +160,7 @@ to be passed up to a higher-level consumer.
 
 ### processParts
 
-    array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::processParts(array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts)
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::processParts(array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts)
 
 Performs any final processing on the array of parsed parts before
 returning it to the consumer client.
@@ -172,7 +172,7 @@ The default implementation simply returns the passed array.
 
 
 #### Arguments
-* $parts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
+* $parts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
 
 
 
@@ -193,9 +193,89 @@ start token.
 
 
 
+### shouldAddSpace
+
+    boolean ZBateson\MailMimeParser\Header\Consumer\GenericConsumer::shouldAddSpace(\ZBateson\MailMimeParser\Header\Part\HeaderPart $nextPart, \ZBateson\MailMimeParser\Header\Part\HeaderPart $lastPart)
+
+Returns true if a space should be added based on the passed last and next
+parts.
+
+
+
+* Visibility: **private**
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\GenericConsumer](ZBateson-MailMimeParser-Header-Consumer-GenericConsumer)
+
+
+#### Arguments
+* $nextPart **[ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)**
+* $lastPart **[ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)**
+
+
+
+### addSpaceToRetParts
+
+    mixed ZBateson\MailMimeParser\Header\Consumer\GenericConsumer::addSpaceToRetParts(array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts, array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> $retParts, integer $curIndex, \ZBateson\MailMimeParser\Header\Part\HeaderPart $spacePart, \ZBateson\MailMimeParser\Header\Part\HeaderPart $lastPart)
+
+Loops over the $parts array from the current position, checks if the
+space should be added, then adds it to $retParts and returns.
+
+
+
+* Visibility: **private**
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\GenericConsumer](ZBateson-MailMimeParser-Header-Consumer-GenericConsumer)
+
+
+#### Arguments
+* $parts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
+* $retParts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
+* $curIndex **integer**
+* $spacePart **[ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)**
+* $lastPart **[ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)**
+
+
+
+### addSpaces
+
+    mixed ZBateson\MailMimeParser\Header\Consumer\GenericConsumer::addSpaces(array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts, array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> $retParts, integer $curIndex, \ZBateson\MailMimeParser\Header\Part\HeaderPart $spacePart)
+
+Checks if the passed space part should be added to the returned parts and
+adds it.
+
+Never adds a space if it's the first part, otherwise only add it if
+either part isn't set to ignore the space
+
+* Visibility: **private**
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\GenericConsumer](ZBateson-MailMimeParser-Header-Consumer-GenericConsumer)
+
+
+#### Arguments
+* $parts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
+* $retParts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
+* $curIndex **integer**
+* $spacePart **[ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)**
+
+
+
+### isSpaceToken
+
+    boolean ZBateson\MailMimeParser\Header\Consumer\GenericConsumer::isSpaceToken(\ZBateson\MailMimeParser\Header\Part\HeaderPart $part)
+
+Returns true if the passed HeaderPart is a Token instance and a space.
+
+
+
+* Visibility: **private**
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\GenericConsumer](ZBateson-MailMimeParser-Header-Consumer-GenericConsumer)
+
+
+#### Arguments
+* $part **[ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)**
+
+
+
 ### filterIgnoredSpaces
 
-    array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\GenericConsumer::filterIgnoredSpaces(array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts)
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\GenericConsumer::filterIgnoredSpaces(array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts)
 
 Filters out ignorable spaces between parts in the passed array.
 
@@ -209,7 +289,7 @@ processParts, must be specifically called.
 
 
 #### Arguments
-* $parts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
+* $parts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
 
 
 
@@ -349,9 +429,29 @@ array will not contain any empty parts and will contain the markers.
 
 
 
+### getConsumerTokenParts
+
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart>|array ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getConsumerTokenParts(\Iterator $tokens)
+
+Iterates through this consumer's sub-consumers checking if the current
+token triggers a sub-consumer's start token and passes control onto that
+sub-consumer's parseTokenIntoParts.  If no sub-consumer is responsible
+for the current token, calls getPartForToken and returns it in an array.
+
+
+
+* Visibility: **private**
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
+
+
+#### Arguments
+* $tokens **Iterator**
+
+
+
 ### getTokenParts
 
-    array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getTokenParts(\Iterator $tokens)
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart>|array ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getTokenParts(\Iterator $tokens)
 
 Returns an array of \ZBateson\MailMimeParser\Header\Part\HeaderPart for
 the current token on the iterator.

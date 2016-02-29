@@ -28,13 +28,24 @@ Properties
 * Visibility: **protected**
 
 
+### $mimeLiteralPartFactory
+
+    protected \ZBateson\MailMimeParser\Header\Part\MimeLiteralPartFactory $mimeLiteralPartFactory
+
+
+
+
+
+* Visibility: **protected**
+
+
 Methods
 -------
 
 
 ### __construct
 
-    mixed ZBateson\MailMimeParser\Header\Consumer\ConsumerService::__construct(\ZBateson\MailMimeParser\Header\Part\HeaderPartFactory $partFactory)
+    mixed ZBateson\MailMimeParser\Header\Consumer\ConsumerService::__construct(\ZBateson\MailMimeParser\Header\Part\HeaderPartFactory $partFactory, \ZBateson\MailMimeParser\Header\Part\MimeLiteralPartFactory $mimeLiteralPartFactory)
 
 Sets up the HeaderPartFactory member variable.
 
@@ -45,6 +56,7 @@ Sets up the HeaderPartFactory member variable.
 
 #### Arguments
 * $partFactory **[ZBateson\MailMimeParser\Header\Part\HeaderPartFactory](ZBateson-MailMimeParser-Header-Part-HeaderPartFactory)**
+* $mimeLiteralPartFactory **[ZBateson\MailMimeParser\Header\Part\MimeLiteralPartFactory](ZBateson-MailMimeParser-Header-Part-MimeLiteralPartFactory)**
 
 
 

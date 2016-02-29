@@ -62,6 +62,75 @@ the next call to getLines.
 
 
 
+### isEmptyOrStartLine
+
+    boolean ZBateson\MailMimeParser\UUEncodeStreamFilter::isEmptyOrStartLine(string $line)
+
+Returns true if the passed $line is empty or matches the beginning header
+pattern for a uuencoded message.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $line **string**
+
+
+
+### isEndLine
+
+    boolean ZBateson\MailMimeParser\UUEncodeStreamFilter::isEndLine(string $line)
+
+Returns true if the passed $line is either a backtick character '`' or
+the string 'end' signifying the end of the uuencoded message.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $line **string**
+
+
+
+### filterLine
+
+    string ZBateson\MailMimeParser\UUEncodeStreamFilter::filterLine(string $line)
+
+Filters a single line of encoded input.  Returns NULL if the end has been
+reached.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $line **string**
+
+
+
+### filterBucketLines
+
+    string ZBateson\MailMimeParser\UUEncodeStreamFilter::filterBucketLines(array $lines, integer $consumed)
+
+Filters the lines in the passed $lines array, returning a concatenated
+string of decoded lines.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $lines **array**
+* $consumed **integer**
+
+
+
 ### filter
 
     integer ZBateson\MailMimeParser\UUEncodeStreamFilter::filter(resource $in, resource $out, integer $consumed, boolean $closing)

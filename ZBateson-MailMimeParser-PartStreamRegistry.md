@@ -97,6 +97,42 @@ Returns the resource handle with the passed $id.
 
 
 
+### attachEncodingFilterToStream
+
+    mixed ZBateson\MailMimeParser\PartStreamRegistry::attachEncodingFilterToStream(\ZBateson\MailMimeParser\MimePart $part, resource $handle)
+
+Attaches a stream filter on the passed resource $handle for the part's
+encoding.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+* $handle **resource**
+
+
+
+### attachCharsetFilterToStream
+
+    mixed ZBateson\MailMimeParser\PartStreamRegistry::attachCharsetFilterToStream(\ZBateson\MailMimeParser\MimePart $part, resource $handle)
+
+Attaches a mailmimeparser-encode stream filter based on the part's
+defined charset.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+* $handle **resource**
+
+
+
 ### attachPartStreamHandle
 
     mixed ZBateson\MailMimeParser\PartStreamRegistry::attachPartStreamHandle(\ZBateson\MailMimeParser\MimePart $part, \ZBateson\MailMimeParser\Message $message, integer $start, integer $end)

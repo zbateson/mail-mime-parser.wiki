@@ -91,6 +91,24 @@ object and returns it.
 
 
 
+### addRawHeaderToPart
+
+    mixed ZBateson\MailMimeParser\MessageParser::addRawHeaderToPart(string $header, \ZBateson\MailMimeParser\MimePart $part)
+
+Ensures the header isn't empty, and contains a colon character, then
+splits it and assigns it to $part
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $header **string**
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+
+
+
 ### readHeaders
 
     mixed ZBateson\MailMimeParser\MessageParser::readHeaders(resource $handle, \ZBateson\MailMimeParser\MimePart $part)
@@ -106,6 +124,28 @@ Reads header lines up to an empty line, adding them to the passed $part.
 * $handle **resource** - &lt;p&gt;the resource handle to read from&lt;/p&gt;
 * $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)** - &lt;p&gt;the current part to add
        headers to&lt;/p&gt;
+
+
+
+### findPartBoundaries
+
+    mixed ZBateson\MailMimeParser\MessageParser::findPartBoundaries(resource $handle, string $boundary, integer $boundaryLength, boolean $endBoundaryFound)
+
+Finds the end of the Mime part at the current read position in $handle
+and sets $boundaryLength to the number of bytes in the part, and
+$endBoundaryFound to true if it's an 'end' boundary, meaning there are no
+further parts for the current mime part (ends with --).
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $handle **resource**
+* $boundary **string**
+* $boundaryLength **integer**
+* $endBoundaryFound **boolean**
 
 
 
@@ -133,6 +173,64 @@ If the end boundary is found, the method returns true.
 * $boundary **string** - &lt;p&gt;the MIME boundary&lt;/p&gt;
 * $skipPart **boolean** - &lt;p&gt;pass true if the intention is to read up to the
 beginning MIME boundary&#039;s headers&lt;/p&gt;
+
+
+
+### getParentBoundary
+
+    string ZBateson\MailMimeParser\MessageParser::getParentBoundary(string $curBoundary, \ZBateson\MailMimeParser\MimePart $parent)
+
+Returns the boundary from the parent MimePart, or the current boundary if
+$parent is null
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $curBoundary **string**
+* $parent **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+
+
+
+### newMimePartForMessage
+
+    \ZBateson\MailMimeParser\MimePart ZBateson\MailMimeParser\MessageParser::newMimePartForMessage(\ZBateson\MailMimeParser\Message $message, \ZBateson\MailMimeParser\MimePart $parent)
+
+Instantiates and returns a new MimePart setting the part's parent to
+either the passed $parent, or $message if $parent is null.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)**
+* $parent **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+
+
+
+### readMimeMessageBoundaryParts
+
+    \ZBateson\MailMimeParser\MimePart ZBateson\MailMimeParser\MessageParser::readMimeMessageBoundaryParts(resource $handle, \ZBateson\MailMimeParser\Message $message, \ZBateson\MailMimeParser\MimePart $parent, \ZBateson\MailMimeParser\MimePart $part, string $boundary, boolean $skipFirst)
+
+Keeps reading if an end boundary is found, to find the parent's boundary
+and the part's content.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $handle **resource**
+* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)**
+* $parent **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+* $boundary **string**
+* $skipFirst **boolean**
 
 
 

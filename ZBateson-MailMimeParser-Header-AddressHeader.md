@@ -117,7 +117,7 @@ The default implementation assigns the returned value to $this->part.
 
 ### getAddresses
 
-    array<mixed,\ZBateson\MailMimeParser\Header\ZBateson\MailMimeParser\Header\Part\AddressPart> ZBateson\MailMimeParser\Header\AddressHeader::getAddresses()
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\AddressPart> ZBateson\MailMimeParser\Header\AddressHeader::getAddresses()
 
 Returns all address parts in the header including all addresses that are
 in groups.
@@ -131,7 +131,7 @@ in groups.
 
 ### getGroups
 
-    array<mixed,\ZBateson\MailMimeParser\Header\ZBateson\MailMimeParser\Header\Part\AddressGroupPart> ZBateson\MailMimeParser\Header\AddressHeader::getGroups()
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\AddressGroupPart> ZBateson\MailMimeParser\Header\AddressHeader::getGroups()
 
 Returns all group parts in the header.
 

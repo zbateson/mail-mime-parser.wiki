@@ -19,6 +19,23 @@ Methods
 -------
 
 
+### newInstance
+
+    \ZBateson\MailMimeParser\Header\Part\HeaderPart ZBateson\MailMimeParser\Header\Part\HeaderPartFactory::newInstance(string $value)
+
+Creates and returns a default HeaderPart for this factory, allowing
+subclass factories for specialized HeaderParts.
+
+The default implementation returns a new Token.
+
+* Visibility: **public**
+
+
+#### Arguments
+* $value **string**
+
+
+
 ### newToken
 
     \ZBateson\MailMimeParser\Header\Part\Token ZBateson\MailMimeParser\Header\Part\HeaderPartFactory::newToken(string $value)

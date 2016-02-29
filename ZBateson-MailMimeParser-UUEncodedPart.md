@@ -238,7 +238,7 @@ Note that mime headers aren't case sensitive.
 
 ### getHeaderValue
 
-    string ZBateson\MailMimeParser\MimePart::getHeaderValue(string $name)
+    string ZBateson\MailMimeParser\MimePart::getHeaderValue(string $name, string $defaultValue)
 
 Returns the string value for the header with the given $name.
 
@@ -250,6 +250,7 @@ Note that mime headers aren't case sensitive.
 
 #### Arguments
 * $name **string**
+* $defaultValue **string**
 
 
 

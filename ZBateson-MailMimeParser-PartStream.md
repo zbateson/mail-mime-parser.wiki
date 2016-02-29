@@ -105,6 +105,27 @@ Constructs a PartStream.
 
 
 
+### parseOpenPath
+
+    mixed ZBateson\MailMimeParser\PartStream::parseOpenPath(string $path, string $id, integer $start, integer $end)
+
+Extracts the PartStreamRegistry resource id, start, and end positions for
+the passed path and assigns them to the passed-by-reference parameters
+$id, $start and $end respectively.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $path **string**
+* $id **string**
+* $start **integer**
+* $end **integer**
+
+
+
 ### stream_open
 
     boolean ZBateson\MailMimeParser\PartStream::stream_open(string $path, string $mode, integer $options, string $opened_path)
@@ -178,6 +199,23 @@ Returns true if the end of the stream has been reached.
 
 * Visibility: **public**
 
+
+
+
+### streamSeekSet
+
+    boolean ZBateson\MailMimeParser\PartStream::streamSeekSet(integer $pos)
+
+Checks if the position is valid and seeks to it by setting
+$this->position
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $pos **integer**
 
 
 

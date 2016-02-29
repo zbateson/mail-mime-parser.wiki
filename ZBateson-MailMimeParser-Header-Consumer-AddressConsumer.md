@@ -132,31 +132,29 @@ the current consumer.
 
 
 
-### getPartForToken
+### processSinglePart
 
-    \ZBateson\MailMimeParser\Header\Part\HeaderPart ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getPartForToken(string $token, boolean $isLiteral)
+    mixed ZBateson\MailMimeParser\Header\Consumer\AddressConsumer::processSinglePart(\ZBateson\MailMimeParser\Header\Part\HeaderPart $part, string $strName, string $strValue)
 
-Constructs and returns a \ZBateson\MailMimeParser\Header\Part\HeaderPart
-for the passed string token.  If the token should be ignored, the
-function must return null.
+Checks if the passed part represents the beginning or end of an address
+part (less than/greater than characters) and either appends the value of
+the part to the passed $strValue, or sets up $strName
 
 
 
-* Visibility: **protected**
-* This method is **abstract**.
-* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
+* Visibility: **private**
 
 
 #### Arguments
-* $token **string** - &lt;p&gt;the token&lt;/p&gt;
-* $isLiteral **boolean** - &lt;p&gt;set to true if the token represents a literal -
-e.g. an escaped token&lt;/p&gt;
+* $part **[ZBateson\MailMimeParser\Header\Part\HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)**
+* $strName **string**
+* $strValue **string**
 
 
 
 ### processParts
 
-    array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::processParts(array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts)
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::processParts(array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts)
 
 Performs any final processing on the array of parsed parts before
 returning it to the consumer client.
@@ -168,7 +166,7 @@ The default implementation simply returns the passed array.
 
 
 #### Arguments
-* $parts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
+* $parts **array&lt;mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart&gt;**
 
 
 
@@ -308,9 +306,51 @@ array will not contain any empty parts and will contain the markers.
 
 
 
+### getPartForToken
+
+    \ZBateson\MailMimeParser\Header\Part\HeaderPart ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getPartForToken(string $token, boolean $isLiteral)
+
+Constructs and returns a \ZBateson\MailMimeParser\Header\Part\HeaderPart
+for the passed string token.  If the token should be ignored, the
+function must return null.
+
+The default created part uses the instance's partFactory->newInstance
+method.
+
+* Visibility: **protected**
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
+
+
+#### Arguments
+* $token **string** - &lt;p&gt;the token&lt;/p&gt;
+* $isLiteral **boolean** - &lt;p&gt;set to true if the token represents a literal -
+e.g. an escaped token&lt;/p&gt;
+
+
+
+### getConsumerTokenParts
+
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart>|array ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getConsumerTokenParts(\Iterator $tokens)
+
+Iterates through this consumer's sub-consumers checking if the current
+token triggers a sub-consumer's start token and passes control onto that
+sub-consumer's parseTokenIntoParts.  If no sub-consumer is responsible
+for the current token, calls getPartForToken and returns it in an array.
+
+
+
+* Visibility: **private**
+* This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
+
+
+#### Arguments
+* $tokens **Iterator**
+
+
+
 ### getTokenParts
 
-    array<mixed,\ZBateson\MailMimeParser\Header\Consumer\ZBateson\MailMimeParser\Header\Part\HeaderPart> ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getTokenParts(\Iterator $tokens)
+    array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart>|array ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer::getTokenParts(\Iterator $tokens)
 
 Returns an array of \ZBateson\MailMimeParser\Header\Part\HeaderPart for
 the current token on the iterator.

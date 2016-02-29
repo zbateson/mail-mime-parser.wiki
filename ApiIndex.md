@@ -19,6 +19,7 @@ API Index
                 * [HeaderPartFactory](ZBateson-MailMimeParser-Header-Part-HeaderPartFactory)
                 * [HeaderPart](ZBateson-MailMimeParser-Header-Part-HeaderPart)
                 * [ParameterPart](ZBateson-MailMimeParser-Header-Part-ParameterPart)
+                * [MimeLiteralPartFactory](ZBateson-MailMimeParser-Header-Part-MimeLiteralPartFactory)
                 * [AddressGroupPart](ZBateson-MailMimeParser-Header-Part-AddressGroupPart)
                 * [LiteralPart](ZBateson-MailMimeParser-Header-Part-LiteralPart)
                 * [CommentPart](ZBateson-MailMimeParser-Header-Part-CommentPart)
