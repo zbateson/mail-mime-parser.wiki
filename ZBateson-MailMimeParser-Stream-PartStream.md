@@ -33,6 +33,17 @@ Properties
 ----------
 
 
+### $id
+
+    protected integer $id
+
+
+
+
+
+* Visibility: **protected**
+
+
 ### $handle
 
     protected resource $handle
@@ -157,6 +168,20 @@ mode.
 * $mode **string** - &lt;p&gt;The requested open mode&lt;/p&gt;
 * $options **integer** - &lt;p&gt;Additional streams API flags&lt;/p&gt;
 * $opened_path **string** - &lt;p&gt;The full path of the opened resource&lt;/p&gt;
+
+
+
+### stream_close
+
+    mixed ZBateson\MailMimeParser\Stream\PartStream::stream_close()
+
+Decreases the ref count for the underlying resource handle, which allows
+the PartStreamRegistry to close it once no more references to it exist.
+
+
+
+* Visibility: **public**
+
 
 
 

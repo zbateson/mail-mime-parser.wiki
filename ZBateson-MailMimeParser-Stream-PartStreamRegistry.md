@@ -33,9 +33,9 @@ Properties
 * Visibility: **private**
 
 
-### $registeredPartStreamHandles
+### $numRefCountsForHandles
 
-    private array $registeredPartStreamHandles
+    private array<mixed,integer> $numRefCountsForHandles
 
 
 
@@ -69,7 +69,25 @@ Registers an ID for the passed resource handle.
 
     mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::unregister(string $id)
 
-Unregisters the given message ID.
+Unregisters the given message ID and closes the associated resource
+handle.
+
+
+
+* Visibility: **protected**
+
+
+#### Arguments
+* $id **string**
+
+
+
+### increaseHandleRefCount
+
+    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::increaseHandleRefCount(integer $messageId)
+
+Increases the reference count for streams using the resource handle
+associated with the message id.
 
 
 
@@ -77,7 +95,25 @@ Unregisters the given message ID.
 
 
 #### Arguments
-* $id **string**
+* $messageId **integer**
+
+
+
+### decreaseHandleRefCount
+
+    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::decreaseHandleRefCount(integer $messageId)
+
+Decreases the reference count for streams using the resource handle
+associated with the message id.  Once the reference count hits 0,
+unregister is called.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* $messageId **integer**
 
 
 
