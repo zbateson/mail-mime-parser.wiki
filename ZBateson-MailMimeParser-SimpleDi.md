@@ -31,7 +31,7 @@ Properties
 
 ### $partStreamRegistry
 
-    protected \ZBateson\MailMimeParser\PartStreamRegistry $partStreamRegistry
+    protected \ZBateson\MailMimeParser\Stream\PartStreamRegistry $partStreamRegistry
 
 
 
@@ -187,7 +187,7 @@ Returns the header factory service instance.
 
 ### getPartStreamRegistry
 
-    \ZBateson\MailMimeParser\PartStreamRegistry ZBateson\MailMimeParser\SimpleDi::getPartStreamRegistry()
+    \ZBateson\MailMimeParser\Stream\PartStreamRegistry ZBateson\MailMimeParser\SimpleDi::getPartStreamRegistry()
 
 Returns the part stream registry service instance.  The method also
 registers the stream extension by calling registerStreamExtensions.

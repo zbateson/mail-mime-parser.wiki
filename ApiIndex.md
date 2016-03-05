@@ -40,9 +40,12 @@ API Index
         * [MimePart](ZBateson-MailMimeParser-MimePart)
         * [MimePartFactory](ZBateson-MailMimeParser-MimePartFactory)
         * [UUEncodedPart](ZBateson-MailMimeParser-UUEncodedPart)
-        * [PartStream](ZBateson-MailMimeParser-PartStream)
-        * [PartStreamRegistry](ZBateson-MailMimeParser-PartStreamRegistry)
-        * [UUEncodeStreamFilter](ZBateson-MailMimeParser-UUEncodeStreamFilter)
+        * ZBateson\MailMimeParser\Stream
+            * [Base64DecodeStreamFilter](ZBateson-MailMimeParser-Stream-Base64DecodeStreamFilter)
+            * [QuotedPrintableDecodeStreamFilter](ZBateson-MailMimeParser-Stream-QuotedPrintableDecodeStreamFilter)
+            * [PartStream](ZBateson-MailMimeParser-Stream-PartStream)
+            * [PartStreamRegistry](ZBateson-MailMimeParser-Stream-PartStreamRegistry)
+            * [UUEncodeStreamFilter](ZBateson-MailMimeParser-Stream-UUEncodeStreamFilter)
+            * [CharsetStreamFilter](ZBateson-MailMimeParser-Stream-CharsetStreamFilter)
         * [NonMimePart](ZBateson-MailMimeParser-NonMimePart)
-        * [CharsetStreamFilter](ZBateson-MailMimeParser-CharsetStreamFilter)
 

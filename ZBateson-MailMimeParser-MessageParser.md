@@ -42,7 +42,7 @@ Properties
 
 ### $partStreamRegistry
 
-    protected \ZBateson\MailMimeParser\PartStreamRegistry $partStreamRegistry
+    protected \ZBateson\MailMimeParser\Stream\PartStreamRegistry $partStreamRegistry
 
 
 
@@ -57,7 +57,7 @@ Methods
 
 ### __construct
 
-    mixed ZBateson\MailMimeParser\MessageParser::__construct(\ZBateson\MailMimeParser\Message $m, \ZBateson\MailMimeParser\MimePartFactory $pf, \ZBateson\MailMimeParser\PartStreamRegistry $psr)
+    mixed ZBateson\MailMimeParser\MessageParser::__construct(\ZBateson\MailMimeParser\Message $m, \ZBateson\MailMimeParser\MimePartFactory $pf, \ZBateson\MailMimeParser\Stream\PartStreamRegistry $psr)
 
 Sets up the parser with its dependencies.
 
@@ -69,7 +69,7 @@ Sets up the parser with its dependencies.
 #### Arguments
 * $m **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)**
 * $pf **[ZBateson\MailMimeParser\MimePartFactory](ZBateson-MailMimeParser-MimePartFactory)**
-* $psr **[ZBateson\MailMimeParser\PartStreamRegistry](ZBateson-MailMimeParser-PartStreamRegistry)**
+* $psr **[ZBateson\MailMimeParser\Stream\PartStreamRegistry](ZBateson-MailMimeParser-Stream-PartStreamRegistry)**
 
 
 
