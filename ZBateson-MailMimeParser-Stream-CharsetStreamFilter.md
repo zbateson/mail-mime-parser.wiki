@@ -22,7 +22,7 @@ Constants
 
 ### STREAM_FILTER_NAME
 
-    const STREAM_FILTER_NAME = 'mailmimeparser-encode.*'
+    const STREAM_FILTER_NAME = 'mailmimeparser-encode'
 
 
 
@@ -70,10 +70,9 @@ Filter implementation converts encoding before returning PSFS_PASS_ON.
 
     mixed ZBateson\MailMimeParser\Stream\CharsetStreamFilter::onCreate()
 
-Overridden to extract the charset from the filtername.  An example of a
-filter name sent to stream_filter_append with a charset would be:
+Overridden to extract the charset from the params array.
 
-stream_filter_append(resource, 'mailmimeparser-encode.utf-8');
+
 
 * Visibility: **public**
 

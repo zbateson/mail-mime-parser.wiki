@@ -62,41 +62,6 @@ the next call to getLines.
 
 
 
-### filterLine
-
-    string ZBateson\MailMimeParser\Stream\Base64DecodeStreamFilter::filterLine(string $line)
-
-Filters a single line of encoded input.  Returns NULL if the end has been
-reached.
-
-
-
-* Visibility: **private**
-
-
-#### Arguments
-* $line **string**
-
-
-
-### filterBucketBytes
-
-    string ZBateson\MailMimeParser\Stream\Base64DecodeStreamFilter::filterBucketBytes(array $lines, integer $consumed)
-
-Filters the lines in the passed $lines array, returning a concatenated
-string of decoded lines.
-
-
-
-* Visibility: **private**
-
-
-#### Arguments
-* $lines **array**
-* $consumed **integer**
-
-
-
 ### filter
 
     integer ZBateson\MailMimeParser\Stream\Base64DecodeStreamFilter::filter(resource $in, resource $out, integer $consumed, boolean $closing)
