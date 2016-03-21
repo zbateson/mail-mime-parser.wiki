@@ -9,13 +9,6 @@ $parser = new \ZBateson\MailMimeParser\MailMimeParser();
 $message = $parser->parse($resource);     // returns a ZBateson\MailMimeParser\Message
 ```
 
-If the stream is an opened SMTP connection, pass true as the second parameter to parse() -- MailMimeParser will read until it finds a line composed of a single "." character.
-
-```php
-$parser = new \ZBateson\MailMimeParser\MailMimeParser();
-$message = $parser->parse($resource, true);
-```
-
 ### Message headers
 
 Headers are represented by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader) and sub-classes depending on the type of header.  In general:
