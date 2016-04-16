@@ -159,6 +159,23 @@ Constructs and returns a new Message object.
 
 
 
+### newCharsetConverter
+
+    \ZBateson\MailMimeParser\Stream\Helper\CharsetConverter ZBateson\MailMimeParser\SimpleDi::newCharsetConverter(string $fromCharset, string $toCharset)
+
+Constructs and returns a new CharsetConverter object.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* $fromCharset **string** - &lt;p&gt;source charset&lt;/p&gt;
+* $toCharset **string** - &lt;p&gt;destination charset&lt;/p&gt;
+
+
+
 ### getPartFactory
 
     \ZBateson\MailMimeParser\MimePartFactory ZBateson\MailMimeParser\SimpleDi::getPartFactory()

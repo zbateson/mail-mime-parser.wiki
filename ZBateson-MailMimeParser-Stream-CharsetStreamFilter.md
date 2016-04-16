@@ -32,9 +32,9 @@ Properties
 ----------
 
 
-### $charset
+### $converter
 
-    protected string $charset = 'iso-8859-1'
+    protected \ZBateson\MailMimeParser\Stream\Helper\CharsetConverter $converter = null
 
 
 
@@ -70,9 +70,12 @@ Filter implementation converts encoding before returning PSFS_PASS_ON.
 
     mixed ZBateson\MailMimeParser\Stream\CharsetStreamFilter::onCreate()
 
-Overridden to extract the charset from the params array.
+Overridden to extract the charset from the params array and check if the
+passed charset is supported or listed in the translation table in
+CharsetStreamFilter::translatedCharsets.
 
-
+Unfortunately __construct doesn't seem to be called for this class, so
+setting up 'availableCharsets' in the constructor doesn't work out.
 
 * Visibility: **public**
 
