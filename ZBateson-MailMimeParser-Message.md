@@ -281,6 +281,20 @@ Returns a resource handle where the text content can be read.
 
 
 
+### getTextContent
+
+    string ZBateson\MailMimeParser\Message::getTextContent()
+
+Returns the text content as a string.
+
+Reads the entire stream content into a string and returns it.  Returns
+null if the message doesn't have a text part.
+
+* Visibility: **public**
+
+
+
+
 ### getHtmlStream
 
     resource ZBateson\MailMimeParser\Message::getHtmlStream()
@@ -288,6 +302,20 @@ Returns a resource handle where the text content can be read.
 Returns a resource handle where the HTML content can be read.
 
 
+
+* Visibility: **public**
+
+
+
+
+### getHtmlContent
+
+    string ZBateson\MailMimeParser\Message::getHtmlContent()
+
+Returns the HTML content as a string.
+
+Reads the entire stream content into a string and returns it.  Returns
+null if the message doesn't have an HTML part.
 
 * Visibility: **public**
 
