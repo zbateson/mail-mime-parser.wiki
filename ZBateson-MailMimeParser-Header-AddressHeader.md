@@ -56,7 +56,7 @@ Properties
 
 ### $parts
 
-    protected array<mixed,\ZBateson\MailMimeParser\Header\Consumer\Part\HeaderPart> $parts
+    protected array<mixed,\ZBateson\MailMimeParser\Header\Part\HeaderPart> $parts
 
 
 

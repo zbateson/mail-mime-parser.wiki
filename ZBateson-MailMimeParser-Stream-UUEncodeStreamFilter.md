@@ -1,7 +1,7 @@
 ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter
 ===============
 
-Stream filter converts uuencoded text to its raw binary.
+Stream filter converts binary streams to uuencoded text.
 
 
 
@@ -18,7 +18,7 @@ Constants
 
 ### STREAM_FILTER_NAME
 
-    const STREAM_FILTER_NAME = 'mailmimeparser-uudecode'
+    const STREAM_FILTER_NAME = 'mailmimeparser-uuencode'
 
 
 
@@ -28,9 +28,20 @@ Properties
 ----------
 
 
-### $leftover
+### $leftovers
 
-    private string $leftover = ''
+    private \ZBateson\MailMimeParser\Stream\StreamLeftover $leftovers
+
+
+
+
+
+* Visibility: **private**
+
+
+### $headerWritten
+
+    private boolean $headerWritten = false
 
 
 
@@ -43,31 +54,11 @@ Methods
 -------
 
 
-### getLines
+### convertAndAppend
 
-    array<mixed,string> ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter::getLines(object $bucket)
+    mixed ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter::convertAndAppend(string $data, resource $out)
 
-Returns an array of complete lines (including line endings) from the
-passed $bucket object.
-
-If the last line on $bucket is incomplete, it's assigned to
-$this->leftover and prepended to the first element of the first line in
-the next call to getLines.
-
-* Visibility: **private**
-
-
-#### Arguments
-* $bucket **object**
-
-
-
-### isEmptyOrStartLine
-
-    boolean ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter::isEmptyOrStartLine(string $line)
-
-Returns true if the passed $line is empty or matches the beginning header
-pattern for a uuencoded message.
+UUEncodes the passed $data string and appends it to $out.
 
 
 
@@ -75,33 +66,17 @@ pattern for a uuencoded message.
 
 
 #### Arguments
-* $line **string**
+* $data **string** - &lt;p&gt;data to convert&lt;/p&gt;
+* $out **resource** - &lt;p&gt;output bucket stream&lt;/p&gt;
 
 
 
-### isEndLine
+### writeUUEncodingHeader
 
-    boolean ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter::isEndLine(string $line)
+    mixed ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter::writeUUEncodingHeader(resource $out)
 
-Returns true if the passed $line is either a backtick character '`' or
-the string 'end' signifying the end of the uuencoded message.
-
-
-
-* Visibility: **private**
-
-
-#### Arguments
-* $line **string**
-
-
-
-### filterLine
-
-    string ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter::filterLine(string $line)
-
-Filters a single line of encoded input.  Returns NULL if the end has been
-reached.
+Writes out the header for a uuencoded part to the passed stream resource
+handle.
 
 
 
@@ -109,16 +84,29 @@ reached.
 
 
 #### Arguments
-* $line **string**
+* $out **resource**
 
 
 
-### filterBucketLines
+### getUUEncodingFooter
 
-    string ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter::filterBucketLines(array $lines, integer $consumed)
+    string ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter::getUUEncodingFooter()
 
-Filters the lines in the passed $lines array, returning a concatenated
-string of decoded lines.
+Returns the footer for a uuencoded part.
+
+
+
+* Visibility: **private**
+
+
+
+
+### readAndConvert
+
+    mixed ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter::readAndConvert(resource $in, resource $out, integer $consumed)
+
+Reads from the input bucket stream, converts, and writes the uuencoded
+stream to $out.
 
 
 
@@ -126,8 +114,9 @@ string of decoded lines.
 
 
 #### Arguments
-* $lines **array**
-* $consumed **integer**
+* $in **resource** - &lt;p&gt;input bucket stream&lt;/p&gt;
+* $out **resource** - &lt;p&gt;output bucket stream&lt;/p&gt;
+* $consumed **integer** - &lt;p&gt;incremented by number of bytes read from $in&lt;/p&gt;
 
 
 
@@ -147,5 +136,18 @@ Filter implementation converts encoding before returning PSFS_PASS_ON.
 * $out **resource**
 * $consumed **integer**
 * $closing **boolean**
+
+
+
+### onCreate
+
+    mixed ZBateson\MailMimeParser\Stream\UUEncodeStreamFilter::onCreate()
+
+Sets up the leftovers object
+
+
+
+* Visibility: **public**
+
 
 

@@ -52,7 +52,7 @@ Sets up the parser.
 
 ### parse
 
-    \ZBateson\MailMimeParser\Message ZBateson\MailMimeParser\MailMimeParser::parse(resource $handle, boolean $isSmtp)
+    \ZBateson\MailMimeParser\Message ZBateson\MailMimeParser\MailMimeParser::parse(resource|string $handleOrString)
 
 Parses the passed stream handle into a ZBateson\MailMimeParser\Message
 object and returns it.
@@ -66,47 +66,7 @@ to a temporary file if need be.
 
 
 #### Arguments
-* $handle **resource** - &lt;p&gt;the resource handle to the input stream of the
-       mime message&lt;/p&gt;
-* $isSmtp **boolean** - &lt;p&gt;Deprecated and will be removed in 0.3.0 -- if set to
-true, treats the message as a raw message from SMTP, ending input
-on the first &quot;.\r\n&quot; it finds and replacing &quot;..&quot; at the beginning
-of a line with a single &quot;.&quot;.&lt;/p&gt;
-
-
-
-### filterSmtpLines
-
-    boolean ZBateson\MailMimeParser\MailMimeParser::filterSmtpLines(string $line)
-
-Replaces lines starting with '.
-
-.' with a single dot.  Returns false if a
-line containing a single '.' character is found signifying the last line
-of the input stream.
-
-* Visibility: **private**
-
-
-#### Arguments
-* $line **string**
-
-
-
-### copyToTmpFile
-
-    mixed ZBateson\MailMimeParser\MailMimeParser::copyToTmpFile(resource $tmpHandle, resource $inHandle)
-
-Copies the input stream $inHandle into the $tmpHandle resource.
-
-Optionally treats the input as an SMTP input message with $isSmtp,
-considering end of input to be the first ".\r\n" it encounters.
-
-* Visibility: **protected**
-
-
-#### Arguments
-* $tmpHandle **resource** - &lt;p&gt;the temporary resource handle&lt;/p&gt;
-* $inHandle **resource** - &lt;p&gt;the input stream resource handle&lt;/p&gt;
+* $handleOrString **resource|string** - &lt;p&gt;the resource handle to the input
+       stream of the mime message, or a string containing a mime message&lt;/p&gt;
 
 
