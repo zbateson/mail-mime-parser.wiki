@@ -20,7 +20,7 @@ Properties
 
 ### $partFactory
 
-    protected \ZBateson\MailMimeParser\MimePartFactory $partFactory
+    protected \ZBateson\MailMimeParser\Message\MimePartFactory $partFactory
 
 
 
@@ -84,6 +84,17 @@ Properties
 * Visibility: **protected**
 
 
+### $messageWriterService
+
+    protected \ZBateson\MailMimeParser\Message\Writer\MessageWriterService $messageWriterService
+
+
+
+
+
+* Visibility: **protected**
+
+
 Methods
 -------
 
@@ -135,7 +146,7 @@ with a class type of $class.
 
 ### newMessageParser
 
-    \ZBateson\MailMimeParser\MessageParser ZBateson\MailMimeParser\SimpleDi::newMessageParser()
+    \ZBateson\MailMimeParser\Message\MessageParser ZBateson\MailMimeParser\SimpleDi::newMessageParser()
 
 Constructs and returns a new MessageParser object.
 
@@ -151,6 +162,19 @@ Constructs and returns a new MessageParser object.
     \ZBateson\MailMimeParser\Message ZBateson\MailMimeParser\SimpleDi::newMessage()
 
 Constructs and returns a new Message object.
+
+
+
+* Visibility: **public**
+
+
+
+
+### getMessageWriterService
+
+    \ZBateson\MailMimeParser\Message\Writer\MessageWriterService ZBateson\MailMimeParser\SimpleDi::getMessageWriterService()
+
+Returns a MessageWriterService instance.
 
 
 
@@ -178,7 +202,7 @@ Constructs and returns a new CharsetConverter object.
 
 ### getPartFactory
 
-    \ZBateson\MailMimeParser\MimePartFactory ZBateson\MailMimeParser\SimpleDi::getPartFactory()
+    \ZBateson\MailMimeParser\Message\MimePartFactory ZBateson\MailMimeParser\SimpleDi::getPartFactory()
 
 Returns the part factory service instance.
 

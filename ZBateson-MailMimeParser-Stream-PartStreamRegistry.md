@@ -4,7 +4,7 @@ ZBateson\MailMimeParser\Stream\PartStreamRegistry
 Factory class for PartStream objects and registration class for Message
 handles.
 
-PartStreamRegistry is used for \ZBateson\MailMimeParser\MessageParser to
+PartStreamRegistry is used for \ZBateson\MailMimeParser\Message\MessageParser to
 register Message stream handles for opening with PartStreams, and to open
 file handles for specific mime parts of a message.  The PartStreamRegistry
 maintains a list of opened resources, closing them either when unregistering
@@ -135,7 +135,7 @@ Returns the resource handle with the passed $id.
 
 ### attachEncodingFilterToStream
 
-    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::attachEncodingFilterToStream(\ZBateson\MailMimeParser\MimePart $part, resource $handle)
+    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::attachEncodingFilterToStream(\ZBateson\MailMimeParser\Message\MimePart $part, resource $handle)
 
 Attaches a stream filter on the passed resource $handle for the part's
 encoding.
@@ -146,14 +146,14 @@ encoding.
 
 
 #### Arguments
-* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
 * $handle **resource**
 
 
 
 ### attachCharsetFilterToStream
 
-    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::attachCharsetFilterToStream(\ZBateson\MailMimeParser\MimePart $part, resource $handle)
+    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::attachCharsetFilterToStream(\ZBateson\MailMimeParser\Message\MimePart $part, resource $handle)
 
 Attaches a mailmimeparser-encode stream filter based on the part's
 defined charset.
@@ -164,14 +164,14 @@ defined charset.
 
 
 #### Arguments
-* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
 * $handle **resource**
 
 
 
 ### attachPartStreamHandle
 
-    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::attachPartStreamHandle(\ZBateson\MailMimeParser\MimePart $part, \ZBateson\MailMimeParser\Message $message, integer $start, integer $end)
+    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::attachPartStreamHandle(\ZBateson\MailMimeParser\Message\MimePart $part, \ZBateson\MailMimeParser\Message $message, integer $start, integer $end)
 
 Creates a part stream handle for the start and end position of the
 message stream, and attaches it to the passed MimePart.
@@ -182,7 +182,7 @@ message stream, and attaches it to the passed MimePart.
 
 
 #### Arguments
-* $part **[ZBateson\MailMimeParser\MimePart](ZBateson-MailMimeParser-MimePart)**
+* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
 * $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)**
 * $start **integer**
 * $end **integer**
