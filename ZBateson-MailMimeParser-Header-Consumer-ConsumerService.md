@@ -125,6 +125,19 @@ Returns the GenericConsumer singleton instance.
 
 
 
+### getSubjectConsumer
+
+    \ZBateson\MailMimeParser\Header\Consumer\SubjectConsumer ZBateson\MailMimeParser\Header\Consumer\ConsumerService::getSubjectConsumer()
+
+Returns the SubjectConsumer singleton instance.
+
+
+
+* Visibility: **public**
+
+
+
+
 ### getQuotedStringConsumer
 
     \ZBateson\MailMimeParser\Header\Consumer\QuotedStringConsumer ZBateson\MailMimeParser\Header\Consumer\ConsumerService::getQuotedStringConsumer()

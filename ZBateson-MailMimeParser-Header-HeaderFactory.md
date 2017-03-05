@@ -38,7 +38,7 @@ Properties
 
 ### $types
 
-    protected array<mixed,string[]> $types = array('ZBateson\MailMimeParser\Header\AddressHeader' => array('from', 'to', 'cc', 'bcc', 'sender', 'reply-to', 'resent-from', 'resent-to', 'resent-cc', 'resent-bcc', 'resent-reply-to'), 'ZBateson\MailMimeParser\Header\DateHeader' => array('date', 'resent-date', 'delivery-date', 'expires', 'expiry-date', 'reply-by'), 'ZBateson\MailMimeParser\Header\ParameterHeader' => array('content-type', 'content-disposition'))
+    protected array<mixed,string[]> $types = array('ZBateson\MailMimeParser\Header\AddressHeader' => array('from', 'to', 'cc', 'bcc', 'sender', 'reply-to', 'resent-from', 'resent-to', 'resent-cc', 'resent-bcc', 'resent-reply-to'), 'ZBateson\MailMimeParser\Header\DateHeader' => array('date', 'resent-date', 'delivery-date', 'expires', 'expiry-date', 'reply-by'), 'ZBateson\MailMimeParser\Header\ParameterHeader' => array('content-type', 'content-disposition'), 'ZBateson\MailMimeParser\Header\SubjectHeader' => array('subject'))
 
 
 

@@ -90,17 +90,6 @@ Properties
 * Visibility: **protected**
 
 
-### $insertNewLineBeforeBoundary
-
-    private boolean $insertNewLineBeforeBoundary = false
-
-
-
-
-
-* Visibility: **private**
-
-
 ### $headerFactory
 
     protected \ZBateson\MailMimeParser\Header\HeaderFactory $headerFactory

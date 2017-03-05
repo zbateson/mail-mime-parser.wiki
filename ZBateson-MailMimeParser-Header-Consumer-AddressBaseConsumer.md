@@ -227,7 +227,7 @@ Returns this consumer and all unique sub consumers.
 Loops into the sub-consumers (and their sub-consumers, etc...) finding
 all unique consumers, and returns them in an array.
 
-* Visibility: **private**
+* Visibility: **protected**
 * This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
@@ -260,7 +260,7 @@ sub-consumers by calling 'getTokenSeparators'.
 
 .
 
-* Visibility: **private**
+* Visibility: **protected**
 * This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 
@@ -311,7 +311,7 @@ for the current token, calls getPartForToken and returns it in an array.
 
 
 
-* Visibility: **private**
+* Visibility: **protected**
 * This method is defined by [ZBateson\MailMimeParser\Header\Consumer\AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
 
 

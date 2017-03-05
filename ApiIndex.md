@@ -4,6 +4,7 @@ API Index
 * ZBateson
     * ZBateson\MailMimeParser
         * ZBateson\MailMimeParser\Header
+            * [SubjectHeader](ZBateson-MailMimeParser-Header-SubjectHeader)
             * [GenericHeader](ZBateson-MailMimeParser-Header-GenericHeader)
             * [HeaderFactory](ZBateson-MailMimeParser-Header-HeaderFactory)
             * [DateHeader](ZBateson-MailMimeParser-Header-DateHeader)
@@ -15,6 +16,7 @@ API Index
                 * [AbstractConsumer](ZBateson-MailMimeParser-Header-Consumer-AbstractConsumer)
                 * [AddressBaseConsumer](ZBateson-MailMimeParser-Header-Consumer-AddressBaseConsumer)
                 * [GenericConsumer](ZBateson-MailMimeParser-Header-Consumer-GenericConsumer)
+                * [SubjectConsumer](ZBateson-MailMimeParser-Header-Consumer-SubjectConsumer)
                 * [CommentConsumer](ZBateson-MailMimeParser-Header-Consumer-CommentConsumer)
                 * [AddressConsumer](ZBateson-MailMimeParser-Header-Consumer-AddressConsumer)
                 * [AddressGroupConsumer](ZBateson-MailMimeParser-Header-Consumer-AddressGroupConsumer)
