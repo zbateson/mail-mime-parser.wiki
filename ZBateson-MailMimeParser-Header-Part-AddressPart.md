@@ -36,7 +36,7 @@ Properties
 
 ### $mimePartPattern
 
-    protected string $mimePartPattern = '=\?[A-Za-z\-0-9]+\?[QBqb]\?[^\?]+\?='
+    protected string $mimePartPattern = '=\?[A-Za-z\-_0-9]+\?[QBqb]\?[^\?]+\?='
 
 
 

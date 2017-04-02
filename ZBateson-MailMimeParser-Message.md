@@ -6,11 +6,6 @@ A parsed mime message with optional mime parts depending on its type.
 A mime message may have any number of mime parts, and each part may have any
 number of sub-parts, etc...
 
-A message is a specialized "mime part". Namely the message keeps hold of text
-versus HTML parts (and associated streams for easy access), holds a stream
-for the entire message and all its parts, and maintains parts and their
-relationships.
-
 
 * Class name: Message
 * Namespace: ZBateson\MailMimeParser
@@ -27,39 +22,6 @@ Properties
 ### $objectId
 
     protected string $objectId
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $contentPart
-
-    protected \ZBateson\MailMimeParser\Message\MimePart $contentPart
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $signedSignaturePart
-
-    protected \ZBateson\MailMimeParser\Message\MimePart $signedSignaturePart
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $attachmentParts
-
-    protected array<mixed,\ZBateson\MailMimeParser\Message\MimePart> $attachmentParts = array()
 
 
 
@@ -145,17 +107,6 @@ Properties
 * Visibility: **protected**
 
 
-### $mimeToPart
-
-    protected array<mixed,\ZBateson\MailMimeParser\Message\MimePart[]> $mimeToPart = array()
-
-
-
-
-
-* Visibility: **protected**
-
-
 ### $partWriter
 
     protected \ZBateson\MailMimeParser\Message\Writer\MimePartWriter $partWriter = null
@@ -222,140 +173,27 @@ service object.
 
 
 
-### addContentPartFromParsed
-
-    boolean ZBateson\MailMimeParser\Message::addContentPartFromParsed(\ZBateson\MailMimeParser\Message\MimePart $part)
-
-Returns true if the $part should be assigned as this message's main
-content part.
-
-
-
-* Visibility: **private**
-
-
-#### Arguments
-* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
-
-
-
-### addPart
-
-    mixed ZBateson\MailMimeParser\Message\MimePart::addPart(\ZBateson\MailMimeParser\Message\MimePart $part, integer $position)
-
-Adds the passed part to the parts array, and registers non-attachment/
-non-multipart parts by their content type.
-
-If the $position parameter is non-null, adds the part at the passed
-position index.
-
-* Visibility: **public**
-* This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
-
-
-#### Arguments
-* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
-* $position **integer**
-
-
-
-### getContentPartByMimeType
-
-    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::getContentPartByMimeType(string $mimeType)
-
-Returns the content part (or null) for the passed mime type looking at
-the assigned content part, and if it's a multipart/alternative part,
-looking to find an alternative part of the passed mime type.
-
-
-
-* Visibility: **protected**
-
-
-#### Arguments
-* $mimeType **string**
-
-
-
-### overrideAlternativeMessageContentFromContentPart
-
-    mixed ZBateson\MailMimeParser\Message::overrideAlternativeMessageContentFromContentPart(\ZBateson\MailMimeParser\Message\MimePart $part)
-
-Sets the content of the message to the content of the passed part, for a
-message with a multipart/alternative content type where the other part
-has been removed, and this is the only remaining part.
-
-
-
-* Visibility: **private**
-
-
-#### Arguments
-* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
-
-
-
-### removePartFromAlternativeContentPart
-
-    mixed ZBateson\MailMimeParser\Message::removePartFromAlternativeContentPart(\ZBateson\MailMimeParser\Message\MimePart $part)
-
-Removes the passed MimePart as a content part.  If there's a remaining
-part, either sets the content on this message if the message itself is a
-multipart/alternative message, or overrides the contentPart with the
-remaining part.
-
-
-
-* Visibility: **private**
-
-
-#### Arguments
-* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
-
-
-
-### removeContentPartFromAlternative
-
-    boolean ZBateson\MailMimeParser\Message::removeContentPartFromAlternative(string $contentType)
-
-Loops over children of the content part looking for a part with the
-passed mime type, then proceeds to remove it by calling
-removePartFromAlternativeContentPart.
-
-
-
-* Visibility: **private**
-
-
-#### Arguments
-* $contentType **string**
-
-
-
-### removeContentPart
-
-    boolean ZBateson\MailMimeParser\Message::removeContentPart(string $contentType)
-
-Removes the content part of the message with the passed mime type.  If
-there is a remaining content part and it is an alternative part of the
-main message, the content part is moved to the message part.
-
-If the content part is part of an alternative part beneath the message,
-the alternative part is replaced by the remaining content part.
-
-* Visibility: **protected**
-
-
-#### Arguments
-* $contentType **string**
-
-
-
 ### getTextPart
 
-    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::getTextPart()
+    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::getTextPart(integer $index)
 
-Returns the text part (or null if none is set.)
+Returns the text/plain part at the given index (or null if not found.)
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* $index **integer**
+
+
+
+### getTextPartCount
+
+    integer ZBateson\MailMimeParser\Message::getTextPartCount()
+
+Returns the number of text/plain parts in this message.
 
 
 
@@ -366,9 +204,25 @@ Returns the text part (or null if none is set.)
 
 ### getHtmlPart
 
-    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::getHtmlPart()
+    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::getHtmlPart($index)
 
-Returns the HTML part (or null if none is set.)
+Returns the text/html part at the given index (or null if not found.)
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* $index **mixed**
+
+
+
+### getHtmlPartCount
+
+    integer ZBateson\MailMimeParser\Message::getHtmlPartCount()
+
+Returns the number of text/html parts in this message.
 
 
 
@@ -381,10 +235,11 @@ Returns the HTML part (or null if none is set.)
 
     \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::getContentPart()
 
-Returns the content MimePart, which could be a text/plain, text/html or
-multipart/alternative part or null if none is set.
+Returns the content MimePart, which could be a text/plain part,
+text/html part, multipart/alternative part, or null if none is set.
 
-
+This function is deprecated in favour of getTextPart/getHtmlPart and
+getPartByMimeType.
 
 * Visibility: **public**
 
@@ -447,7 +302,7 @@ Content-Type header with the passed mime type.
     mixed ZBateson\MailMimeParser\Message::setMessageAsAlternative()
 
 Sets this message to be a multipart/alternative message, making space for
-another alternative content part.
+a second content part.
 
 Creates a content part and assigns the content stream from the message to
 that newly created part.
@@ -457,18 +312,160 @@ that newly created part.
 
 
 
-### createAlternativeContentPart
+### getContentPartContainerFromAlternative
 
-    mixed ZBateson\MailMimeParser\Message::createAlternativeContentPart()
+    boolean|\ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::getContentPartContainerFromAlternative(string $mimeType, \ZBateson\MailMimeParser\Message\MimePart $alternativePart)
 
-Creates a new mime part as a multipart/alternative, assigning it to
-$this->contentPart.  Adds the current contentPart below the newly created
-alternative part.
+Returns the direct child of $alternativePart containing a part of
+$mimeType.
+
+Used for alternative mime types that have a multipart/mixed or
+multipart/related child containing a content part of $mimeType, where
+the whole mixed/related part should be removed.
+
+* Visibility: **private**
+
+
+#### Arguments
+* $mimeType **string** - &lt;p&gt;the content-type to find below $alternativePart&lt;/p&gt;
+* $alternativePart **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)** - &lt;p&gt;The multipart/alternative part to look
+under&lt;/p&gt;
+
+
+
+### moveAllPartsAsAttachmentsExcept
+
+    mixed ZBateson\MailMimeParser\Message::moveAllPartsAsAttachmentsExcept(\ZBateson\MailMimeParser\Message\MimePart $from, string $exceptMimeType)
+
+Moves all parts under $from into this message except those with a
+content-type equal to $exceptMimeType.  If the message is not a
+multipart/mixed message, it is set to multipart/mixed first.
 
 
 
 * Visibility: **private**
 
+
+#### Arguments
+* $from **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+* $exceptMimeType **string**
+
+
+
+### removeAllContentPartsFromAlternative
+
+    boolean ZBateson\MailMimeParser\Message::removeAllContentPartsFromAlternative(string $mimeType, \ZBateson\MailMimeParser\Message\MimePart $alternativePart, boolean $keepOtherContent)
+
+Removes all parts of $mimeType from $alternativePart.
+
+If $alternativePart contains a multipart/mixed or multipart/relative part
+with other parts of different content-types, the multipart part is
+removed, and parts of different content-types can optionally be moved to
+the main message part.
+
+* Visibility: **private**
+
+
+#### Arguments
+* $mimeType **string**
+* $alternativePart **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+* $keepOtherContent **boolean**
+
+
+
+### removeAllContentPartsByMimeType
+
+    boolean ZBateson\MailMimeParser\Message::removeAllContentPartsByMimeType(string $mimeType, boolean $keepOtherContent)
+
+Removes the content part of the message with the passed mime type.  If
+there is a remaining content part and it is an alternative part of the
+main message, the content part is moved to the message part.
+
+If the content part is part of an alternative part beneath the message,
+the alternative part is replaced by the remaining content part,
+optionally keeping other parts if $keepOtherContent is set to true.
+
+* Visibility: **protected**
+
+
+#### Arguments
+* $mimeType **string**
+* $keepOtherContent **boolean**
+
+
+
+### removePartByMimeType
+
+    boolean ZBateson\MailMimeParser\Message::removePartByMimeType($mimeType, integer $index)
+
+Removes the 'inline' part with the passed contentType, at the given index
+defaulting to the first
+
+
+
+* Visibility: **protected**
+
+
+#### Arguments
+* $mimeType **mixed**
+* $index **integer**
+
+
+
+### createAlternativeContentPart
+
+    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::createAlternativeContentPart(\ZBateson\MailMimeParser\Message\MimePart $contentPart)
+
+Creates a new mime part as a multipart/alternative and assigns the passed
+$contentPart as a part below it before returning it.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $contentPart **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+
+
+
+### movePartContentAndChildrenToPart
+
+    mixed ZBateson\MailMimeParser\Message::movePartContentAndChildrenToPart(\ZBateson\MailMimeParser\Message\MimePart $from, \ZBateson\MailMimeParser\Message\MimePart $to)
+
+Copies type headers (Content-Type, Content-Disposition,
+Content-Transfer-Encoding) from the $from MimePart to $to.  Attaches the
+content resource handle of $from to $to, and loops over child parts,
+removing them from $from and adding them to $to.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $from **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+* $to **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+
+
+
+### replacePart
+
+    mixed ZBateson\MailMimeParser\Message::replacePart(\ZBateson\MailMimeParser\Message\MimePart $part, \ZBateson\MailMimeParser\Message\MimePart $replacement)
+
+Replaces the $part MimePart with $replacement.
+
+Essentially removes $part from its parent, and adds $replacement in its
+same position.  If $part is this Message, its type headers are moved from
+this message to $replacement, the content resource is moved, and children
+are assigned to $replacement.
+
+* Visibility: **private**
+
+
+#### Arguments
+* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+* $replacement **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
 
 
 
@@ -494,7 +491,7 @@ quoted-printable.
 
 ### createNewContentPartFromPart
 
-    mixed ZBateson\MailMimeParser\Message::createNewContentPartFromPart(\ZBateson\MailMimeParser\Message\MimePart $part)
+    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::createNewContentPartFromPart(\ZBateson\MailMimeParser\Message\MimePart $part)
 
 Creates a new content part from the passed part, allowing the part to be
 used for something else (e.g. changing a non-mime message to a multipart
@@ -546,7 +543,7 @@ created part.
     mixed ZBateson\MailMimeParser\Message::createSignaturePart(string $body)
 
 Creates and returns a new MimePart for the signature part of a
-multipart/signed message and assigns it to $this->signedSignaturePart.
+multipart/signed message
 
 
 
@@ -636,6 +633,41 @@ up the message as a multipart/mixed message and creates a content part.
 
 
 
+### createMultipartRelatedPartForInlineChildrenOf
+
+    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::createMultipartRelatedPartForInlineChildrenOf(\ZBateson\MailMimeParser\Message\MimePart $parent)
+
+Creates a multipart/related part out of 'inline' children of $parent and
+returns it.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $parent **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+
+
+
+### findOtherContentPartFor
+
+    \ZBateson\MailMimeParser\MimeType ZBateson\MailMimeParser\Message::findOtherContentPartFor(string $mimeType)
+
+Finds an alternative inline part in the message and returns it if one
+exists.
+
+If the passed $mimeType is text/plain, searches for a text/html part.
+Otherwise searches for a text/plain part to return.
+
+* Visibility: **private**
+
+
+#### Arguments
+* $mimeType **string**
+
+
+
 ### createContentPartForMimeType
 
     \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::createContentPartForMimeType(string $mimeType, string $charset)
@@ -682,7 +714,8 @@ either creating a new part if one doesn't exist for text/plain, or
 assigning the value of $stringOrHandle to an existing text/plain part.
 
 The optional $charset parameter is the charset for saving to.
-$stringOrHandle is expected to be in UTF-8.
+$stringOrHandle is expected to be in UTF-8 regardless of the target
+charset.
 
 * Visibility: **public**
 
@@ -702,7 +735,8 @@ either creating a new part if one doesn't exist for text/html, or
 assigning the value of $stringOrHandle to an existing text/html part.
 
 The optional $charset parameter is the charset for saving to.
-$stringOrHandle is expected to be in UTF-8.
+$stringOrHandle is expected to be in UTF-8 regardless of the target
+charset.
 
 * Visibility: **public**
 
@@ -715,21 +749,42 @@ $stringOrHandle is expected to be in UTF-8.
 
 ### removeTextPart
 
-    boolean ZBateson\MailMimeParser\Message::removeTextPart()
+    boolean ZBateson\MailMimeParser\Message::removeTextPart($index)
 
-Removes the text part of the message if one exists.  Returns true on
-success.
+Removes the text/plain part of the message at the passed index if one
+exists.  Returns true on success.
 
 
 
 * Visibility: **public**
 
 
+#### Arguments
+* $index **mixed**
+
+
+
+### removeAllTextParts
+
+    boolean ZBateson\MailMimeParser\Message::removeAllTextParts(boolean $keepOtherPartsAsAttachments)
+
+Removes all text/plain inline parts in this message, optionally keeping
+other inline parts as attachments on the main message (defaults to
+keeping them).
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* $keepOtherPartsAsAttachments **boolean**
+
 
 
 ### removeHtmlPart
 
-    boolean ZBateson\MailMimeParser\Message::removeHtmlPart()
+    boolean ZBateson\MailMimeParser\Message::removeHtmlPart($index)
 
 Removes the html part of the message if one exists.  Returns true on
 success.
@@ -739,13 +794,34 @@ success.
 * Visibility: **public**
 
 
+#### Arguments
+* $index **mixed**
+
+
+
+### removeAllHtmlParts
+
+    boolean ZBateson\MailMimeParser\Message::removeAllHtmlParts(boolean $keepOtherPartsAsAttachments)
+
+Removes all text/html inline parts in this message, optionally keeping
+other inline parts as attachments on the main message (defaults to
+keeping them).
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* $keepOtherPartsAsAttachments **boolean**
+
 
 
 ### getAttachmentPart
 
     \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::getAttachmentPart(integer $index)
 
-Returns the non-content part at the given 0-based index, or null if none
+Returns the attachment part at the given 0-based index, or null if none
 is set.
 
 
@@ -764,7 +840,9 @@ is set.
 
 Returns all attachment parts.
 
-
+Attachments are any non-multipart, non-signature and non inline text or
+html part (a text or html part with a Content-Disposition set to
+'attachment' is considered an attachment).
 
 * Visibility: **public**
 
@@ -855,57 +933,69 @@ Essentially creates a file stream and uses it.
 
 ### getTextStream
 
-    resource ZBateson\MailMimeParser\Message::getTextStream()
+    resource ZBateson\MailMimeParser\Message::getTextStream(integer $index)
 
-Returns a resource handle where the text content can be read or null if
-unavailable.
+Returns a resource handle where the 'inline' text/plain content at the
+passed $index can be read or null if unavailable.
 
 
 
 * Visibility: **public**
 
+
+#### Arguments
+* $index **integer**
 
 
 
 ### getTextContent
 
-    string ZBateson\MailMimeParser\Message::getTextContent()
+    string ZBateson\MailMimeParser\Message::getTextContent(integer $index)
 
-Returns the text content as a string.
+Returns the content of the inline text/plain part at the given index.
 
 Reads the entire stream content into a string and returns it.  Returns
-null if the message doesn't have a text part.
+null if the message doesn't have an inline text part.
 
 * Visibility: **public**
 
+
+#### Arguments
+* $index **integer**
 
 
 
 ### getHtmlStream
 
-    resource ZBateson\MailMimeParser\Message::getHtmlStream()
+    resource ZBateson\MailMimeParser\Message::getHtmlStream($index)
 
-Returns a resource handle where the HTML content can be read or null if
-unavailable.
+Returns a resource handle where the 'inline' text/html content at the
+passed $index can be read or null if unavailable.
 
 
 
 * Visibility: **public**
 
+
+#### Arguments
+* $index **mixed**
 
 
 
 ### getHtmlContent
 
-    string ZBateson\MailMimeParser\Message::getHtmlContent()
+    string ZBateson\MailMimeParser\Message::getHtmlContent(integer $index)
 
-Returns the HTML content as a string.
+Returns the content of the inline text/html part at the given index.
 
 Reads the entire stream content into a string and returns it.  Returns
-null if the message doesn't have an HTML part.
+null if the message doesn't have an inline html part.
 
 * Visibility: **public**
 
+
+#### Arguments
+* $index **integer**
 
 
 
@@ -981,37 +1071,22 @@ Closes the attached resource handle.
 
 
 
-### registerPart
+### addPart
 
-    mixed ZBateson\MailMimeParser\Message\MimePart::registerPart(\ZBateson\MailMimeParser\Message\MimePart $part)
+    mixed ZBateson\MailMimeParser\Message\MimePart::addPart(\ZBateson\MailMimeParser\Message\MimePart $part, integer $position)
 
-Registers non-attachment parts in the mime type registry
+Registers the passed part as a child of the current part.
 
+If the $position parameter is non-null, adds the part at the passed
+position index.
 
-
-* Visibility: **protected**
+* Visibility: **public**
 * This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
 
 
 #### Arguments
 * $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
-
-
-
-### unregisterPart
-
-    mixed ZBateson\MailMimeParser\Message\MimePart::unregisterPart(\ZBateson\MailMimeParser\Message\MimePart $part)
-
-Removes the part from the mime-type registry.
-
-
-
-* Visibility: **protected**
-* This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
-
-
-#### Arguments
-* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+* $position **integer**
 
 
 
@@ -1019,10 +1094,12 @@ Removes the part from the mime-type registry.
 
     integer ZBateson\MailMimeParser\Message\MimePart::removePart(\ZBateson\MailMimeParser\Message\MimePart $part)
 
-Unregisters the child part from this part and returns its position or
+Removes the child part from this part and returns its position or
 null if it wasn't found.
 
-
+Note that if the part is not a direct child of this part, the returned
+position is its index within its parent (calls removePart on its direct
+parent).
 
 * Visibility: **public**
 * This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
@@ -1033,11 +1110,11 @@ null if it wasn't found.
 
 
 
-### getPart
+### removeAllParts
 
-    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message\MimePart::getPart(integer $index)
+    mixed ZBateson\MailMimeParser\Message\MimePart::removeAllParts(\ZBateson\MailMimeParser\Message\PartFilter $filter)
 
-Returns the part at the given 0-based index, or null if none is set.
+Removes all parts that are matched by the passed PartFilter.
 
 
 
@@ -1046,41 +1123,71 @@ Returns the part at the given 0-based index, or null if none is set.
 
 
 #### Arguments
+* $filter **[ZBateson\MailMimeParser\Message\PartFilter](ZBateson-MailMimeParser-Message-PartFilter)**
+
+
+
+### getPart
+
+    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message\MimePart::getPart(integer $index, \ZBateson\MailMimeParser\Message\PartFilter $filter)
+
+Returns the part at the given 0-based index, or null if none is set.
+
+Note that the first part returned is the current part itself.  This is
+often desirable for queries with a PartFilter, e.g. looking for a
+MimePart with a specific Content-Type that may be satisfied by the
+current part.
+
+* Visibility: **public**
+* This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
+
+
+#### Arguments
 * $index **integer**
+* $filter **[ZBateson\MailMimeParser\Message\PartFilter](ZBateson-MailMimeParser-Message-PartFilter)**
 
 
 
 ### getAllParts
 
-    array<mixed,\ZBateson\MailMimeParser\Message\MimePart> ZBateson\MailMimeParser\Message\MimePart::getAllParts()
+    array<mixed,\ZBateson\MailMimeParser\Message\MimePart> ZBateson\MailMimeParser\Message\MimePart::getAllParts(\ZBateson\MailMimeParser\Message\PartFilter $filter)
 
-Returns all child parts, and child parts of all children.
+Returns the current part, all child parts, and child parts of all
+children optionally filtering them with the provided PartFilter.
 
-
+The first part returned is always the current MimePart.  This is often
+desirable as it may be a valid MimePart for the provided PartFilter.
 
 * Visibility: **public**
 * This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
 
+
+#### Arguments
+* $filter **[ZBateson\MailMimeParser\Message\PartFilter](ZBateson-MailMimeParser-Message-PartFilter)** - &lt;p&gt;an optional filter&lt;/p&gt;
 
 
 
 ### getPartCount
 
-    integer ZBateson\MailMimeParser\Message\MimePart::getPartCount()
+    integer ZBateson\MailMimeParser\Message\MimePart::getPartCount(\ZBateson\MailMimeParser\Message\PartFilter $filter)
 
 Returns the total number of parts in this and all children.
 
-
+Note that the current part is considered, so the minimum getPartCount is
+1 without a filter.
 
 * Visibility: **public**
 * This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
 
 
+#### Arguments
+* $filter **[ZBateson\MailMimeParser\Message\PartFilter](ZBateson-MailMimeParser-Message-PartFilter)**
+
 
 
 ### getChild
 
-    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message\MimePart::getChild(integer $index)
+    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message\MimePart::getChild(integer $index, \ZBateson\MailMimeParser\Message\PartFilter $filter)
 
 Returns the direct child at the given 0-based index, or null if none is
 set.
@@ -1093,26 +1200,30 @@ set.
 
 #### Arguments
 * $index **integer**
+* $filter **[ZBateson\MailMimeParser\Message\PartFilter](ZBateson-MailMimeParser-Message-PartFilter)**
 
 
 
 ### getChildParts
 
-    array<mixed,\ZBateson\MailMimeParser\Message\MimePart> ZBateson\MailMimeParser\Message\MimePart::getChildParts()
+    array<mixed,\ZBateson\MailMimeParser\Message\MimePart> ZBateson\MailMimeParser\Message\MimePart::getChildParts(\ZBateson\MailMimeParser\Message\PartFilter $filter)
 
 Returns all direct child parts.
 
-
+If a PartFilter is provided, the PartFilter is applied before returning.
 
 * Visibility: **public**
 * This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
 
 
+#### Arguments
+* $filter **[ZBateson\MailMimeParser\Message\PartFilter](ZBateson-MailMimeParser-Message-PartFilter)**
+
 
 
 ### getChildCount
 
-    array<mixed,\ZBateson\MailMimeParser\Message\MimePart> ZBateson\MailMimeParser\Message\MimePart::getChildCount()
+    integer ZBateson\MailMimeParser\Message\MimePart::getChildCount(\ZBateson\MailMimeParser\Message\PartFilter $filter)
 
 Returns the number of direct children under this part.
 
@@ -1122,13 +1233,35 @@ Returns the number of direct children under this part.
 * This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
 
 
+#### Arguments
+* $filter **[ZBateson\MailMimeParser\Message\PartFilter](ZBateson-MailMimeParser-Message-PartFilter)**
+
 
 
 ### getPartByMimeType
 
-    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message\MimePart::getPartByMimeType(string $mimeType)
+    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message\MimePart::getPartByMimeType(string $mimeType, $index)
 
 Returns the part associated with the passed mime type if it exists.
+
+
+
+* Visibility: **public**
+* This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
+
+
+#### Arguments
+* $mimeType **string**
+* $index **mixed**
+
+
+
+### getAllPartsByMimeType
+
+    array<mixed,\ZBateson\MailMimeParser\Message\MimePart> ZBateson\MailMimeParser\Message\MimePart::getAllPartsByMimeType(string $mimeType)
+
+Returns an array of all parts associated with the passed mime type if any
+exist or null otherwise.
 
 
 
@@ -1141,12 +1274,11 @@ Returns the part associated with the passed mime type if it exists.
 
 
 
-### getAllPartsByMimeType
+### getCountOfPartsByMimeType
 
-    array<mixed,\ZBateson\MailMimeParser\Message\MimePart> ZBateson\MailMimeParser\Message\MimePart::getAllPartsByMimeType(string $mimeType)
+    integer ZBateson\MailMimeParser\Message\MimePart::getCountOfPartsByMimeType(string $mimeType)
 
-Returns an array of all parts associated with the passed mime type if any
-exist or null otherwise.
+Returns the number of parts matching the passed $mimeType
 
 
 

@@ -46,6 +46,7 @@ API Index
                 * [MimePartWriter](ZBateson-MailMimeParser-Message-Writer-MimePartWriter)
                 * [MessageWriter](ZBateson-MailMimeParser-Message-Writer-MessageWriter)
                 * [MessageWriterService](ZBateson-MailMimeParser-Message-Writer-MessageWriterService)
+            * [PartFilter](ZBateson-MailMimeParser-Message-PartFilter)
         * [MailMimeParser](ZBateson-MailMimeParser-MailMimeParser)
         * ZBateson\MailMimeParser\Stream
             * [CharsetStreamFilter](ZBateson-MailMimeParser-Stream-CharsetStreamFilter)

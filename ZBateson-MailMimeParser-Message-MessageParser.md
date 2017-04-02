@@ -149,6 +149,22 @@ further parts for the current mime part (ends with --).
 
 
 
+### addToParent
+
+    mixed ZBateson\MailMimeParser\Message\MessageParser::addToParent(\ZBateson\MailMimeParser\Message\MimePart $part)
+
+Adds the part to its parent.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+
+
+
 ### readPartContent
 
     boolean ZBateson\MailMimeParser\Message\MessageParser::readPartContent(resource $handle, \ZBateson\MailMimeParser\Message $message, \ZBateson\MailMimeParser\Message\MimePart $part, string $boundary, boolean $skipPart)
