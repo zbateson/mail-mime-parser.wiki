@@ -111,6 +111,17 @@ Properties
 * Visibility: **private**
 
 
+### $defaultHeaderValues
+
+    private array<mixed,string> $defaultHeaderValues = array('Content-Type' => 'text/plain', 'Content-Disposition' => 'inline')
+
+
+
+
+
+* Visibility: **private**
+
+
 Methods
 -------
 
