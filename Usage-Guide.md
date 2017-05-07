@@ -29,13 +29,13 @@ if ($to->hasAddress('someone@example.com')) {
 }
 ```
 
-For convenience, Message::getHeaderValue() can be used to retrieve the value of a header (for multi-part headers like email addresses, the first part's value is returned).
+For convenience, `Message::getHeaderValue()` can be used to retrieve the value of a header (for multi-part headers like email addresses, the first part's value is returned).
 
 ```php
 $contentType = $message->getHeaderValue('Content-Type');
 ```
 
-In addtion, Message::getHeaderParameter() can be used as a convenience method to retrieve the value of parameter part of a ParameterHeader, for example:
+In addtion, `Message::getHeaderParameter()` can be used as a convenience method to retrieve the value of parameter part of a `ParameterHeader`, for example:
 
 ```php
 // 3rd parameter optionally defines a default return value
@@ -47,7 +47,7 @@ $charset = $parameterHeader->getValueFor('charset', 'us-ascii');    // 2nd param
 
 ### Mime message parts (text, html and other attachments)
 
-Essentially, the \ZBateson\MailMimeParser\Message object returned is itself a sub-class of \ZBateson\MailMimeParser\MimePart.  The difference between them is: MimeParts can only be added to a Message.
+Essentially, the `\ZBateson\MailMimeParser\Message` object returned is itself a sub-class of `\ZBateson\MailMimeParser\MimePart`.  The difference between them is: MimeParts can only be added to a Message.
 
 All parsed mime parts, and deeper mime parts, are added to the Message as attachment parts for convenience, rather than mimic the original structure of the mime-formatted message however it's sent.
 
