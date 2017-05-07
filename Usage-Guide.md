@@ -1,6 +1,6 @@
 ### Parsing a stream
 
-To parse a mime stream using zbateson/mail-mime-parser, create a [ZBateson\MailMimeParser\MailMimeParser](ZBateson-MailMimeParser-MailMimeParser) object and call parse, passing it a resource handle.  The MailMimeParser::parse() method returns a [ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message) object representing the parsed mime message.
+To parse a mime stream using zbateson/mail-mime-parser, create a [ZBateson\MailMimeParser\MailMimeParser](ZBateson-MailMimeParser-MailMimeParser) object and call `parse()`, passing it a resource handle or string. The MailMimeParser::parse() method returns a [ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message) object representing the parsed mime message.
  
 ```php
 // $resource = fopen('my-file.mime', 'r');
