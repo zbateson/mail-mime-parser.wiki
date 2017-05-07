@@ -14,11 +14,11 @@ $message = $parser->parse($resource);     // returns a ZBateson\MailMimeParser\M
 Headers are represented by [ZBateson\MailMimeParser\Header\AbstractHeader](ZBateson-MailMimeParser-Header-AbstractHeader) and sub-classes depending on the type of header.  In general:
 
 * [AddressHeader](ZBateson-MailMimeParser-Header-AddressHeader) is returned for headers consisting of addresses and address groups (e.g. `From:`, `To:`, `Cc:`, etc...)
-* [DateHeader](ZBateson-MailMimeParser-Header-DateHeader) parses header values into a DateTime object (e.g. a Date header)
-* [ParameterHeader](ZBateson-MailMimeParser-Header-ParameterHeader) represents headers consisting of multiple name/values (e.g. Content-Type)
+* [DateHeader](ZBateson-MailMimeParser-Header-DateHeader) parses header values into a `DateTime` object (e.g. a `Date:` header)
+* [ParameterHeader](ZBateson-MailMimeParser-Header-ParameterHeader) represents headers consisting of multiple name/values (e.g. `Content-Type:`)
 * [GenericHeader](ZBateson-MailMimeParser-Header-GenericHeader) is used for any other header
 
-To retrieve an AbstractHeader object, call Message::getHeader().
+To retrieve an AbstractHeader object, call `Message::getHeader()`.
 
 ```php
 // $message = $parser->parse($resource);
