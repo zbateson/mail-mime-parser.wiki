@@ -18,7 +18,7 @@ Constants
 
 ### STREAM_FILTER_NAME
 
-    const STREAM_FILTER_NAME = 'convert.*'
+    const STREAM_FILTER_NAME = 'mmp-convert.*'
 
 
 

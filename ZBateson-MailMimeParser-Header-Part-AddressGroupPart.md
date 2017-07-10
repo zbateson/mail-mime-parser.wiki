@@ -15,6 +15,16 @@ AddressGroupConsumer's AddressGroupPart.
 
 
 
+Constants
+----------
+
+
+### MIME_PART_PATTERN
+
+    const MIME_PART_PATTERN = '=\?[A-Za-z\-_0-9]+\?[QBqb]\?[^\?]+\?='
+
+
+
 
 
 Properties
@@ -24,17 +34,6 @@ Properties
 ### $addresses
 
     protected array<mixed,\ZBateson\MailMimeParser\Header\Part\AddressPart> $addresses
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $mimePartPattern
-
-    protected string $mimePartPattern = '=\?[A-Za-z\-_0-9]+\?[QBqb]\?[^\?]+\?='
 
 
 

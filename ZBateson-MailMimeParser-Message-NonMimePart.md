@@ -65,6 +65,17 @@ Properties
 * Visibility: **protected**
 
 
+### $originalStreamHandle
+
+    protected mixed $originalStreamHandle
+
+
+
+
+
+* Visibility: **protected**
+
+
 ### $parts
 
     protected array<mixed,\ZBateson\MailMimeParser\Message\MimePart> $parts = array()
@@ -401,6 +412,46 @@ is closed when the MimePart object is destroyed.
 
 #### Arguments
 * $contentHandle **resource**
+
+
+
+### attachOriginalStreamHandle
+
+    mixed ZBateson\MailMimeParser\Message\MimePart::attachOriginalStreamHandle(resource $handle)
+
+Attaches the resource handle representing the original stream that
+created this part (including any sub-parts).  The attached handle is
+closed when the MimePart object is destroyed.
+
+This stream is not modified or changed as the part is changed and is only
+set during parsing in MessageParser.
+
+* Visibility: **public**
+* This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
+
+
+#### Arguments
+* $handle **resource**
+
+
+
+### getOriginalStreamHandle
+
+    resource ZBateson\MailMimeParser\Message\MimePart::getOriginalStreamHandle()
+
+Returns a resource stream handle allowing a user to read the original
+stream (including headers and child parts) that was used to create the
+current part.
+
+The part contains an original stream handle only if it was explicitly set
+by a call to MimePart::attachOriginalStreamHandle.  MailMimeParser only
+sets this during the parsing phase in MessageParser, and is not otherwise
+changed or updated.  New parts added below this part, changed headers,
+etc... would not be reflected in the returned stream handle.
+
+* Visibility: **public**
+* This method is defined by [ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)
+
 
 
 

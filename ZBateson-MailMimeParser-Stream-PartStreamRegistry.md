@@ -169,9 +169,29 @@ defined charset.
 
 
 
-### attachPartStreamHandle
+### attachContentPartStreamHandle
 
-    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::attachPartStreamHandle(\ZBateson\MailMimeParser\Message\MimePart $part, \ZBateson\MailMimeParser\Message $message, integer $start, integer $end)
+    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::attachContentPartStreamHandle(\ZBateson\MailMimeParser\Message\MimePart $part, \ZBateson\MailMimeParser\Message $message, integer $start, integer $end)
+
+Creates a part stream handle for the start and end position of the
+message stream, and attaches it to the passed MimePart.
+
+
+
+* Visibility: **public**
+
+
+#### Arguments
+* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)**
+* $start **integer**
+* $end **integer**
+
+
+
+### attachOriginalPartStreamHandle
+
+    mixed ZBateson\MailMimeParser\Stream\PartStreamRegistry::attachOriginalPartStreamHandle(\ZBateson\MailMimeParser\Message\MimePart $part, \ZBateson\MailMimeParser\Message $message, integer $start, integer $end)
 
 Creates a part stream handle for the start and end position of the
 message stream, and attaches it to the passed MimePart.

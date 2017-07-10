@@ -165,6 +165,26 @@ Adds the part to its parent.
 
 
 
+### attachStreamHandles
+
+    mixed ZBateson\MailMimeParser\Message\MessageParser::attachStreamHandles(\ZBateson\MailMimeParser\Message\type $handle, \ZBateson\MailMimeParser\Message\MimePart $part, \ZBateson\MailMimeParser\Message $message, \ZBateson\MailMimeParser\Message\type $contentStartPos, \ZBateson\MailMimeParser\Message\type $boundaryLength)
+
+
+
+
+
+* Visibility: **protected**
+
+
+#### Arguments
+* $handle **ZBateson\MailMimeParser\Message\type**
+* $part **[ZBateson\MailMimeParser\Message\MimePart](ZBateson-MailMimeParser-Message-MimePart)**
+* $message **[ZBateson\MailMimeParser\Message](ZBateson-MailMimeParser-Message)**
+* $contentStartPos **ZBateson\MailMimeParser\Message\type**
+* $boundaryLength **ZBateson\MailMimeParser\Message\type**
+
+
+
 ### readPartContent
 
     boolean ZBateson\MailMimeParser\Message\MessageParser::readPartContent(resource $handle, \ZBateson\MailMimeParser\Message $message, \ZBateson\MailMimeParser\Message\MimePart $part, string $boundary, boolean $skipPart)

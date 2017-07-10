@@ -22,7 +22,7 @@ Constants
 
 ### STREAM_FILTER_NAME
 
-    const STREAM_FILTER_NAME = 'convert.base64-encode'
+    const STREAM_FILTER_NAME = 'mmp-convert.base64-encode'
 
 
 

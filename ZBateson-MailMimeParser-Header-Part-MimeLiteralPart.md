@@ -13,21 +13,20 @@ MimeLiteralPart automatically decodes the value if it's encoded.
 
 
 
+Constants
+----------
+
+
+### MIME_PART_PATTERN
+
+    const MIME_PART_PATTERN = '=\?[A-Za-z\-_0-9]+\?[QBqb]\?[^\?]+\?='
+
+
+
 
 
 Properties
 ----------
-
-
-### $mimePartPattern
-
-    protected string $mimePartPattern = '=\?[A-Za-z\-_0-9]+\?[QBqb]\?[^\?]+\?='
-
-
-
-
-
-* Visibility: **protected**
 
 
 ### $canIgnoreSpacesBefore

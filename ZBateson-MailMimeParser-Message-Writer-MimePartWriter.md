@@ -32,7 +32,7 @@ Properties
 
 ### $typeToEncodingMap
 
-    private array $typeToEncodingMap = array('quoted-printable' => 'convert.quoted-printable-encode', 'base64' => 'convert.base64-encode', 'x-uuencode' => 'mailmimeparser-uuencode')
+    private array $typeToEncodingMap = array('quoted-printable' => 'mmp-convert.quoted-printable-encode', 'base64' => 'mmp-convert.base64-encode', 'x-uuencode' => 'mailmimeparser-uuencode')
 
 
 
@@ -104,12 +104,7 @@ the filter.
 Appends a stream filter on the passed MimePart's content resource handle
 based on the type of encoding for the passed part.
 
-Unfortunately PHP seems to error out allocating memory for
-stream_filter_make_writable in Base64EncodeStreamFilter using
-STREAM_FILTER_WRITE, and HHVM doesn't seem to remove the filter properly
-for STREAM_FILTER_READ, so the function appends a read filter on
-$fromHandle if running through 'php', and a write filter on $toHandle if
-using HHVM.
+
 
 * Visibility: **private**
 
@@ -121,13 +116,11 @@ using HHVM.
 
 
 
-### filterTextBeforeCopying
+### trimTextBeforeCopying
 
-    mixed ZBateson\MailMimeParser\Message\Writer\MimePartWriter::filterTextBeforeCopying(string $read, boolean $first, string $lastChars)
+    mixed ZBateson\MailMimeParser\Message\Writer\MimePartWriter::trimTextBeforeCopying(string $read, boolean $first, string $lastChars)
 
-Filters out single line feed (CR or LF) characters from text input and
-replaces them with CRLF, assigning the result to $read.  Also trims out
-any starting and ending CRLF characters in the stream.
+Trims out any starting and ending CRLF characters in the stream.
 
 
 
