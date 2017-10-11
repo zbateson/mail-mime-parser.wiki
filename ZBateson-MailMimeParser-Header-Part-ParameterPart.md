@@ -125,6 +125,28 @@ or converts the encoding on the text part by calling convertEncoding.
 
 
 
+### decodeMatchedEntity
+
+    string ZBateson\MailMimeParser\Header\Part\MimeLiteralPart::decodeMatchedEntity(string $entity)
+
+Decodes a single mime-encoded entity.
+
+Unfortunately, mb_decode_header fails for many charsets on PHP 5.4 and
+PHP 5.5 (even if they're listed as supported).  iconv_mime_decode doesn't
+support all charsets.
+
+Parsing out the charset and body of the encoded entity seems to be the
+way to go to support the most charsets.
+
+* Visibility: **private**
+* This method is defined by [ZBateson\MailMimeParser\Header\Part\MimeLiteralPart](ZBateson-MailMimeParser-Header-Part-MimeLiteralPart)
+
+
+#### Arguments
+* $entity **string**
+
+
+
 ### ignoreSpacesBefore
 
     boolean ZBateson\MailMimeParser\Header\Part\HeaderPart::ignoreSpacesBefore()
