@@ -1,8 +1,8 @@
 ZBateson\MailMimeParser\Header\Part\LiteralPart
 ===============
 
-A literal header string part.  The value of the part is not transformed or
-changed in any way.
+A literal header string part.  The value of the part is stripped of CR and LF
+characters, but otherwise not transformed or changed in any way.
 
 
 
