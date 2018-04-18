@@ -935,7 +935,7 @@ created.
 
 ### addAttachmentPart
 
-    mixed ZBateson\MailMimeParser\Message::addAttachmentPart(string|\ZBateson\MailMimeParser\handle $stringOrHandle, \ZBateson\MailMimeParser\strubg $mimeType, string $filename, string $disposition)
+    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::addAttachmentPart(string|\ZBateson\MailMimeParser\handle $stringOrHandle, \ZBateson\MailMimeParser\strubg $mimeType, string $filename, string $disposition)
 
 Adds an attachment part for the passed raw data string or handle and
 given parameters.
@@ -955,7 +955,7 @@ given parameters.
 
 ### addAttachmentPartFromFile
 
-    mixed ZBateson\MailMimeParser\Message::addAttachmentPartFromFile(string $file, string $mimeType, string $filename, string $disposition)
+    \ZBateson\MailMimeParser\Message\MimePart ZBateson\MailMimeParser\Message::addAttachmentPartFromFile(string $file, string $mimeType, string $filename, string $disposition)
 
 Adds an attachment part using the passed file.
 
