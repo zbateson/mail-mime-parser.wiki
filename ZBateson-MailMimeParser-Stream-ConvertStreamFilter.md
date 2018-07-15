@@ -28,6 +28,17 @@ Properties
 ----------
 
 
+### $leftover
+
+    private string $leftover = ''
+
+
+
+
+
+* Visibility: **private**
+
+
 ### $fnFilterName
 
     private string $fnFilterName
@@ -53,6 +64,25 @@ Sets up which function should be called.
 
 * Visibility: **public**
 
+
+
+
+### getFilteredBucket
+
+    mixed ZBateson\MailMimeParser\Stream\ConvertStreamFilter::getFilteredBucket(string $data)
+
+Sets up a remainder of read bytes if one of the last two bytes
+read is an '=' since quoted_printable_decode wouldn't work if one
+read operation ends with "=3" and the next begins with "D" for
+example.
+
+
+
+* Visibility: **private**
+
+
+#### Arguments
+* $data **string**
 
 
 
