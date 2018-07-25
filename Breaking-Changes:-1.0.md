@@ -1,5 +1,3 @@
-# Breaking Changes: 1.0
-
 The majority of changes won't have an effect on simple implementations parsing emails to extract content/attachments.  For simple uses, only a few changes will need to be made -- most likely changing calls from ``` Message::getTextStream ``` and ``` Message::getHtmlStream ``` to ``` Message::getTextResourceHandle ``` and ``` Message::getHtmlResourceHandle ```.
 
 In addition, if you're signing or verifying messages, the method signature for that changed as well and would need to be updated (see below under the Message class).
