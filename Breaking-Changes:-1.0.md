@@ -32,7 +32,7 @@ Methods related to signing and verification changed names:
  * ``` Message::getSignableBody ``` and the mouthy ``` Message::getOriginalMessageStringForSignatureVerification ``` became ``` Message::getSignedMessageAsString ``` -- because in the new version of the library an unchanged message doesn't get rewritten, the same function can be used for verification as well as signing.
  * ``` Message::createSignaturePart ``` became ``` Message::setSignature ``` -- if the part doesn't exist it's created, but if not, the existing part is used.
 
-## MimePart class
+## Message part classes
 
 MimePart used to be the base class for Message and other parts: NonMimePart and UUEncodedPart.  Now, a new base class was created, and the structure has changed:
 
@@ -43,8 +43,6 @@ MimePart used to be the base class for Message and other parts: NonMimePart and 
  * * * ParentHeaderPart -- abstract ParentPart with headers, provides: getHeader, getRawHeaders, getHeaderValue, getHeaderParameter, setRawHeader, removeHeader
  * * * * MimePart concrete ParentHeaderPart, uses headers to implement abstract MessagePart
  * * * * * Message - a MimePart with added routines to determine if it's a Mime message, retrieve/set attachments, and get or manipulate content.
-
-For simplicity describing changes, I will describe changes either at the MimePart level or the UUEncodedPart level, although definitions may actually be implemented at a parent class level.
 
 As mentioned in the introduction, ``` MimePart::attachContentResourceHandle ``` has been removed.  Instead, ``` MessagePart::setContent ``` accepts a wider range of parameters.  You can pass a resource handle, a string or a Psr7 StreamInterface.
 
