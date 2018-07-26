@@ -46,5 +46,5 @@ MimePart used to be the base class for Message and other parts: NonMimePart and 
 
 As mentioned in the introduction, ``` MimePart::attachContentResourceHandle ``` has been removed.  Instead, ``` MessagePart::setContent ``` accepts a wider range of parameters.  You can pass a resource handle, a string or a Psr7 StreamInterface.
 
-
+``` MimePart::detachContentResourceHandle ``` is now ``` MessagePart::detachContentStream ```.
 
