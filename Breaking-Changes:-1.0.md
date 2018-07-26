@@ -1,5 +1,7 @@
 The majority of changes won't have an effect on simple implementations parsing emails to extract content/attachments.  For simple uses, only a few changes will need to be made -- most likely changing calls from ``` Message::getTextStream ``` and ``` Message::getHtmlStream ``` to ``` Message::getTextResourceHandle ``` and ``` Message::getHtmlResourceHandle ```.
 
+If you're modifying messages after parsing them, ``` MimePart::attachContentResourceHandle ``` has been removed.  Instead, ``` MessagePart::setContent ``` accepts a wider range of parameters.  You can pass a resource handle, a string or a Psr7 StreamInterface.
+
 In addition, if you're signing or verifying messages, the method signature for that changed as well and would need to be updated (see below under the Message class).
 
 The class structure of messages changed, more complicated use cases may require a more careful upgrade, and a further look at the new inheritance structure.
@@ -42,6 +44,9 @@ MimePart used to be the base class for Message and other parts: NonMimePart and 
  * * * * MimePart concrete ParentHeaderPart, uses headers to implement abstract MessagePart
  * * * * * Message - a MimePart with added routines to determine if it's a Mime message, retrieve/set attachments, and get or manipulate content.
 
+For simplicity describing changes, I will describe changes either at the MimePart level or the UUEncodedPart level, although definitions may actually be implemented at a parent class level.
+
+As mentioned in the introduction, ``` MimePart::attachContentResourceHandle ``` has been removed.  Instead, ``` MessagePart::setContent ``` accepts a wider range of parameters.  You can pass a resource handle, a string or a Psr7 StreamInterface.
 
 
 
