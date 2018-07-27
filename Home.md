@@ -1,8 +1,8 @@
-MailMimeParser is a PHP library for reading streams formatted in _Internet Message Format_ (RFC-5322, RFC-2822 and RFC-822).  MailMimeParser aims to read any mime-compliant message in any encoding, be forgiving enough to parse non-compliant messages and read streams quickly while maintaining a low memory footprint.
+MailMimeParser is a PHP library for reading streams formatted in _Internet Message Format_ (RFC-5322, RFC-2822 and RFC-822).  MailMimeParser aims to read any mime-compliant message in any encoding, be forgiving enough to parse non-compliant messages and read large streams quickly without exhausting available memory.
 
-Passed streams are copied to a php://temp stream and closed for quick reading.  Attachment contents aren't directly loaded into variables, and instead a stream is provided to read from.
+Passed streams are copied to a php://temp stream and closed for quick reading.  Attachment contents aren't directly (without a user's request) loaded into memory, and streams are provided to read from if desired.
 
-MailMimeParser doesn't depend on PHP's imap* functions, and doesn't have any external dependencies when included.
+MailMimeParser doesn't depend on PHP's imap* functions, and has minimal external dependencies when included.
 
 ### Installation
 To include it for use in your project, install via composer:
